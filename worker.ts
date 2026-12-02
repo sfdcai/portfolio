@@ -1,4 +1,5 @@
 import { onRequestGet, onRequestOptions, onRequestPost } from './functions/api/chat'
+import { onRequestContactOptions, onRequestContactPost } from './functions/api/contact'
 
 export interface Env {
   AI: any
@@ -9,6 +10,8 @@ export interface Env {
   CF_API_TOKEN?: string
   GEMINI_API_KEY?: string
   GROQ_API_KEY?: string
+  BREVO_API_KEY?: string
+  CONTACT_TO_EMAIL?: string
 }
 
 export default {
@@ -35,6 +38,20 @@ export default {
           data: {},
         }
         return onRequestPost(context as any)
+      }
+      return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
+        status: 405,
+        headers: { 'Content-Type': 'application/json' },
+      })
+    }
+
+    // Route /api/contact requests to the Brevo email handler
+    if (url.pathname === '/api/contact' || url.pathname === '/api/contact/') {
+      if (request.method === 'OPTIONS') {
+        return onRequestContactOptions()
+      }
+      if (request.method === 'POST') {
+        return onRequestContactPost({ request, env })
       }
       return new Response(JSON.stringify({ error: 'Method Not Allowed' }), {
         status: 405,

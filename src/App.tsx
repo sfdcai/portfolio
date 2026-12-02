@@ -12,6 +12,7 @@ import ExecutiveAwardsBanner from './ExecutiveAwardsBanner'
 import KeyMetricsBar from './KeyMetricsBar'
 import ArchitectureShowcase from './ArchitectureShowcase'
 import BentoProjects from './BentoProjects'
+import ContactForm from './ContactForm'
 
 
 
@@ -1976,6 +1977,7 @@ function App() {
             </p>
           </AnimatedSection>
           <AnimatedSection delay={0.1}>
+            <ContactForm />
             <div className="flex flex-wrap justify-center gap-4">
               <a
                 href="https://linkedin.com/in/salesforce-technical-architect/"
@@ -1995,6 +1997,15 @@ function App() {
             <Link to={'/privacy'} className="hover:text-primary transition-colors">
               {'Privacy'}
             </Link>
+            <span className="mx-2 text-border">|</span>
+            <a
+              href="https://tools.amitbhardwaj.co.uk/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-primary transition-colors"
+            >
+              Architect Tools
+            </a>
           </p>
         </div>
       </footer>
