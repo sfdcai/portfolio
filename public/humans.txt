@@ -1,0 +1,22 @@
+/* TEAM */
+Builder: Amit Bhardwaj
+Role: Salesforce Technical Architect & Systems Designer
+Site: https://amitbhardwaj.co.uk
+Location: London, United Kingdom
+LinkedIn: https://www.linkedin.com/in/salesforce-technical-architect
+
+/* THANKS */
+AI Pair: Claude Code (Anthropic)
+
+/* SITE */
+Stack: React 19, TypeScript, Vite, Tailwind CSS, Motion
+AI: Claude API (claude-sonnet-4-6), streaming via Vercel Edge
+Quality: 71 evals, 6-layer security, Langfuse observability, closed-loop quality
+Hosting: Vercel
+Standards: llms.txt, security.txt, JSON-LD, Open Graph
+
+/* CRAFT */
+Performance: Lighthouse 100, pre-rendered SSR, critical CSS inlining
+Security: CSP, input sanitization, prompt injection defense, rate limiting
+Accessibility: Semantic HTML, ARIA labels, keyboard navigation
+SEO: Programmatic meta tags, structured data, sitemap, hreflang
