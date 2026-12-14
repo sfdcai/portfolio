@@ -4,7 +4,6 @@ import {
   ExternalLink,
   ChevronRight,
   Bot,
-  Activity,
   FolderGit2,
   Award,
   Rocket,
@@ -12,17 +11,12 @@ import {
   Terminal,
   Cpu,
   Sparkles,
-  ShieldCheck,
-  CheckCircle2
+  ShieldCheck
 } from 'lucide-react'
 import SpotlightCard from './SpotlightCard'
 
 export default function BentoProjects() {
   const [filter, setFilter] = useState<'all' | 'independent' | 'enterprise'>('all')
-
-  // Simulated IoT Ping State for Rescuematic
-  const [pingActive, setPingActive] = useState(false)
-  const [pingAck, setPingAck] = useState<string | null>(null)
 
   // DevEx Terminal active tab for sfdx-toolkit
   const [activeTab, setActiveTab] = useState<'diff' | 'manifest'>('diff')
@@ -30,15 +24,6 @@ export default function BentoProjects() {
   const triggerChat = useCallback((question: string) => {
     window.dispatchEvent(new CustomEvent('openChat', { detail: { query: question } }))
   }, [])
-
-  const handleSimulatePing = () => {
-    setPingActive(true)
-    setPingAck('Sending MQTT SUBSCRIBE (Port 8883)...')
-    setTimeout(() => {
-      setPingAck('✓ SUBACK received: [Sub, SysSub, FwuS] · 22ms latency')
-      setPingActive(false)
-    }, 600)
-  }
 
   const showIndependent = filter === 'all' || filter === 'independent'
   const showEnterprise = filter === 'all' || filter === 'enterprise'
@@ -57,7 +42,7 @@ export default function BentoProjects() {
               Systems Architecture, Ventures & Enterprise Portfolio
             </h2>
             <p className="text-sm text-muted-foreground mt-2 max-w-2xl leading-relaxed">
-              Explore hands-on production systems, independent IoT ventures, and Fortune 500 enterprise client transformations delivered by Amit Bhardwaj.
+              Explore hands-on production systems, open-source developer tooling, and Fortune 500 enterprise client transformations delivered by Amit Bhardwaj.
             </p>
           </div>
           <a
@@ -82,7 +67,7 @@ export default function BentoProjects() {
                 : 'text-muted-foreground hover:text-foreground hover:bg-muted/40'
             }`}
           >
-            All Work (9)
+            All Work (8)
           </button>
           <button
             onClick={() => setFilter('independent')}
@@ -93,7 +78,7 @@ export default function BentoProjects() {
             }`}
           >
             <Rocket className="w-3.5 h-3.5" />
-            Independent Ventures & OSS (6)
+            Independent Ventures & OSS (5)
           </button>
           <button
             onClick={() => setFilter('enterprise')}
@@ -120,119 +105,17 @@ export default function BentoProjects() {
                   Independent Engineering Ventures & Open Source
                 </h3>
                 <p className="text-xs text-muted-foreground mt-0.5 max-w-3xl">
-                  First-principles IoT protocol reverse engineering, bare-metal Linux SRE, and developer tooling architected, built, and operated independently by Amit Bhardwaj outside of corporate client consulting.
+                  First-principles bare-metal Linux SRE, AI knowledge assistants, and developer tooling architected, built, and operated independently by Amit Bhardwaj outside of corporate client consulting.
                 </p>
               </div>
               <span className="text-[11px] font-mono font-medium px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 self-start sm:self-auto shrink-0">
-                6 Production Systems & AI Platforms
+                5 Production Systems & AI Platforms
               </span>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
 
-              {/* 1. Flagship Card: Rescuematic IoT Robotics Fleet & Cloud Continuity (Wide: 2 cols) */}
-              <SpotlightCard className="md:col-span-2 p-6 sm:p-8">
-                <div className="flex flex-col h-full justify-between">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
-                          <Rocket className="w-3.5 h-3.5 text-emerald-400" />
-                          Independent Venture · Production IoT SaaS
-                        </span>
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse hidden sm:inline" />
-                      </div>
-                      <span className="px-3 py-1 bg-primary/10 text-primary text-xs font-semibold rounded-full border border-primary/20">
-                        AWS EC2 + Cloudflare Edge
-                      </span>
-                    </div>
-
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-foreground mb-3">
-                      Rescuematic — Rotimatic Fleet SRE & Cloud Continuity
-                    </h3>
-
-                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4">
-                      24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform on AWS EC2 rescuing over <strong className="text-foreground">100,000 orphaned Rotimatic robotic flatbread appliances</strong> worldwide. Features high-concurrency MQTTS broker (port 8883) with mutual TLS, async Python FastAPI, Redis state store, and Cloudflare Pages edge.
-                    </p>
-
-                    {/* Independent Distinction Callout */}
-                    <div className="flex items-center gap-2 text-[11px] font-mono text-muted-foreground bg-muted/40 px-3 py-2 rounded-lg border border-border/50 mb-6">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                      <span><strong>Independent Platform:</strong> Conceived & built independently to rescue orphaned household robotics after manufacturer liquidation. Not affiliated with Genpact or Zimplistic.</span>
-                    </div>
-
-                    {/* Live Simulated Telemetry Dashboard Widget */}
-                    <div className="p-4 rounded-xl bg-background/80 border border-border/80 shadow-inner mb-6 font-mono text-xs">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/50 pb-2 mb-3">
-                        <div className="flex items-center gap-2">
-                          <Activity className="w-4 h-4 text-emerald-400" />
-                          <span className="text-foreground font-semibold">Live Telemetry Simulator (ADR-002 Zero-Spoofing)</span>
-                        </div>
-                        <button
-                          onClick={handleSimulatePing}
-                          disabled={pingActive}
-                          className="px-2.5 py-1 rounded bg-primary/15 hover:bg-primary/25 text-primary text-[11px] font-sans font-semibold transition-colors cursor-pointer disabled:opacity-50"
-                        >
-                          {pingActive ? 'Simulating Broker Ping...' : '▶ Ping MQTTS :8883'}
-                        </button>
-                      </div>
-
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-muted-foreground">
-                        <div>
-                          <span className="text-[10px] uppercase block">Appliance Serial</span>
-                          <span className="text-foreground font-bold">RT8966B085</span>
-                        </div>
-                        <div>
-                          <span className="text-[10px] uppercase block">Hardware ID</span>
-                          <span className="text-foreground font-bold">ZM82406MEB085</span>
-                        </div>
-                        <div>
-                          <span className="text-[10px] uppercase block">Culinary Counter</span>
-                          <span className="text-emerald-400 font-bold">3,871 Rotis</span>
-                        </div>
-                        <div>
-                          <span className="text-[10px] uppercase block">Broker Keepalive</span>
-                          <span className="text-foreground font-bold">180s (3-Topic)</span>
-                        </div>
-                      </div>
-
-                      {pingAck && (
-                        <div className="mt-3 pt-2 border-t border-border/40 text-emerald-400 text-[11px] animate-fadeIn">
-                          {pingAck}
-                        </div>
-                      )}
-                    </div>
-
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {['MQTTS Port 8883', 'AWS EC2', 'Python FastAPI', 'Redis 6', 'Cloudflare Pages', 'Zero-Spoofing ADR-002'].map((tag) => (
-                        <span key={tag} className="px-2.5 py-1 rounded-full text-xs bg-secondary text-secondary-foreground font-mono">
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="pt-4 border-t border-border/50 flex flex-wrap items-center justify-between gap-3">
-                    <button
-                      onClick={() => triggerChat('How does Rescuematic enforce zero-spoofing IoT telemetry and cloud continuity for 100k+ robots?')}
-                      className="text-xs text-primary hover:underline flex items-center gap-1.5 cursor-pointer font-medium"
-                    >
-                      <Bot className="w-3.5 h-3.5" />
-                      Ask AI: How does Rescuematic operate zero-spoofing telemetry?
-                    </button>
-                    <a
-                      href="https://rescuematic.co.uk"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-primary-foreground font-semibold text-xs hover:brightness-110 transition-all shadow-md shadow-primary/20"
-                    >
-                      Visit Rescuematic.co.uk <ExternalLink className="w-3.5 h-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </SpotlightCard>
-
-              {/* 2. sfdx-toolkit (Internal Developer Platform) */}
+              {/* 1. sfdx-toolkit (Internal Developer Platform) */}
               <SpotlightCard className="p-6 flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-4">

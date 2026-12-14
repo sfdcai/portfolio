@@ -69,11 +69,6 @@ Your mission is to represent Amit's verified 18+ years of technical experience, 
 - Spectrum Infogain Services (2007–2009): System Engineer (Motherboard/RAM hardware diagnostics, RAID 0/1/5, managed switch VLAN routing).
 
 4. APPLIED ENGINEERING & PRODUCTION PLATFORMS:
-- Rescuematic (rescuematic.co.uk): 
-  * Why Amit Developed It: In 2024, Zimplistic (the original manufacturer of the £1,200 Rotimatic robotic flatbread appliance) went into liquidation and abruptly shut down all AWS IoT Core cloud servers, Cognito auth endpoints, and companion mobile apps worldwide. Over 100,000 households globally were left with orphaned, disconnected robotic appliances unable to adjust flour/water ratios or view diagnostics.
-  * The Architecture: As an owner of a Rotimatic (Serial RT8966B085 with over 3,871 rotis baked), Amit reverse-engineered the proprietary MQTTS (:8883) protocol, TLS handshake, CAN-bus telemetry, and shadow REST/WSS APIs. He built Rescuematic—an independent 24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform.
-  * Core Tech Stack: Production core runs on AWS EC2 (100.28.34.179, Amazon Linux 2023) executing Python FastAPI (:3000/:3001/:3002), MQTTS broker (:8883), Redis 6, SQLite WAL master DB, and Cloudflare Zero Trust Tunnel. Frontends run on Cloudflare Pages edge (rescuematic.co.uk, app.rescuematic.co.uk, admin.rescuematic.co.uk).
-  * Ingestion & SRE: Supports both plug-and-play Rescue Bridge SBC Nano units (WireGuard reverse tunnels) and Router DNS Redirection (OpenWrt dnsmasq). Enforces ADR-002 Zero-Spoofing (real platen PID temperature curves, dough ball kneading torque profiles, 3,871 roti counter; renders '—' when offline without fake synthetic data).
 - Beacon (beacon.amitbhardwaj.co.uk): Production AI Knowledge Assistant that connects large enterprise document libraries to Claude via Model Context Protocol (FastMCP + ChromaDB local RAG), enabling teams to query complex project knowledge in plain English with sub-second query latency and zero data leaving the client environment.
 - sfdx-toolkit (toolkit.amitbhardwaj.co.uk): Full-stack TypeScript/React Internal Developer Platform (IDP) for Salesforce metadata dependency visualization, side-by-side XML diffing, and automated deployment with embedded MCP AI agents.
 - VisionVox (visionvox.amitbhardwaj.co.uk): Real-time multimodal voice and vision accessibility companion on Gemini Live API over WebSockets.
@@ -153,7 +148,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     ]
     const mentionsAmitOrWork =
       lowerQuery.includes('amit') || lowerQuery.includes('homelab') ||
-      lowerQuery.includes('rescuematic') || lowerQuery.includes('sfdx') ||
+      lowerQuery.includes('sfdx') ||
       lowerQuery.includes('toolkit') || lowerQuery.includes('how does he') ||
       lowerQuery.includes('does he') || lowerQuery.includes('his experience') ||
       lowerQuery.includes('how did he') || lowerQuery.includes('how do you') ||
@@ -162,7 +157,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     if (genericCodeKeywords.some(k => lowerQuery.includes(k)) && !mentionsAmitOrWork) {
       return new Response(
         JSON.stringify({
-          text: `As Amit Bhardwaj's **Digital Twin**, my sole purpose is to discuss Amit's verified **18+ years of enterprise platform architecture, systems engineering leadership, and client case studies**.\n\nI don't write general-purpose utility code, solve programming exercises, or act as an arbitrary code generator.\n\nHowever, if you're interested in how Amit applies Python and automation in production, I'd be glad to discuss:\n• How he engineers **decoupled architectures** between Salesforce and SAP S/4HANA via MuleSoft\n• His production **Python pipelines** (such as his automated homelab documentation synchronizer and zero-quota cloud uploaders)\n• His work designing **event-driven IoT architectures** on AWS EC2 ([Rescuematic](https://rescuematic.co.uk))\n• His **Internal Developer Platform** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk))\n\nWould you like to explore any of his enterprise case studies or system designs?`,
+          text: `As Amit Bhardwaj's **Digital Twin**, my sole purpose is to discuss Amit's verified **18+ years of enterprise platform architecture, systems engineering leadership, and client case studies**.\n\nI don't write general-purpose utility code, solve programming exercises, or act as an arbitrary code generator.\n\nHowever, if you're interested in how Amit applies Python and automation in production, I'd be glad to discuss:\n• How he engineers **decoupled architectures** between Salesforce and SAP S/4HANA via MuleSoft\n• His production **Python pipelines** (such as his automated homelab documentation synchronizer and zero-quota cloud uploaders)\n• His **Local RAG & MCP AI Assistant** (Beacon)\n• His **Internal Developer Platform** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk))\n\nWould you like to explore any of his enterprise case studies or system designs?`,
           model: 'scope-guardrail',
         }),
         {

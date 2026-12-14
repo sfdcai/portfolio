@@ -21,7 +21,7 @@ bio:
   - |
       Across industry verticals, I architected the regulatory calculation and case orchestration platform reconciling over 1.03 million vehicle financing contracts under strict FCA statutory deadlines with zero discrepancy, engineered decoupled SAP S/4HANA ERP integrations for a Fortune 500 food conglomerate (CORA Order Assist live in Jan 2026, cutting dispute resolution by 50%), and designed a metadata-driven dealership provisioning platform accelerating retail deployments across 10,000+ automotive rooftops by 65%.
   - |
-      Beyond corporate enterprise delivery, I build and maintain production software platforms from the ground up: including sfdx-toolkit (a full-stack Internal Developer Platform), Rescuematic (a 24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform on AWS EC2 & Cloudflare edge rescuing orphaned Rotimatic robotic flatbread appliances worldwide following manufacturer liquidation), VisionVox (a real-time multimodal accessibility engine on the Gemini Live API), and an enterprise-grade bare-metal Proxmox hypervisor cluster running Prometheus, Grafana, and Loki observability.
+      Beyond corporate enterprise delivery, I build and maintain production software platforms from the ground up: including sfdx-toolkit (a full-stack Internal Developer Platform), VisionVox (a real-time multimodal accessibility engine on the Gemini Live API), and an enterprise-grade bare-metal Proxmox hypervisor cluster running Prometheus, Grafana, and Loki observability.
 seeking: ""
 roles: []
 timelineHeading: Career Journey
@@ -59,9 +59,6 @@ projects:
   - name: sfdx-toolkit (Internal Developer Platform)
     desc: Full-stack TypeScript/React IDP for Salesforce metadata dependency visualization, permission diffing, and automated deployments.
     href: https://toolkit.amitbhardwaj.co.uk
-  - name: Rescuematic — Rotimatic Fleet SRE & Cloud Continuity
-    desc: 24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform on AWS EC2 rescuing 100,000+ orphaned Rotimatic robotic flatbread appliances worldwide.
-    href: https://rescuematic.co.uk
   - name: Major UK Private Bank Onboarding Turnaround
     desc: Distressed onboarding program turned Red to Green in 6 months; cycle time cut from 36 to 10 days; fincrime dropped 76% to 1%; CSAT 4.9/5.
     href: /salesforce-sap
@@ -138,7 +135,7 @@ faq:
         Amit's track record includes turning around a distressed, multi-million-pound onboarding program for a major UK private bank from RED to GREEN in 6 months (reducing onboarding lead time from 36 to 10 days, cutting fincrime review escalations from 76% to 1%, and achieving a 4.9/5 CSAT), delivering 100% FCA compliance on a regulatory redress platform reconciling over 1.03 million vehicle financing contracts with zero calculation discrepancies, launching the Fortune 500 Food Conglomerate CORA order assist platform live in Jan 2026 (cutting dispute resolution cycle time by 50%), and designing a reusable dealership provisioning engine accelerating retail deployments across 10,000+ car dealerships by 65%.
   - q: "What does Amit build in applied systems engineering?"
     a: |
-        Amit is a hands-on builder who maintains production platforms from first principles. He built sfdx-toolkit (an Internal Developer Platform for Salesforce metadata analysis), Rescuematic (a 24/7 cloud continuity and fleet SRE platform on AWS EC2 & Cloudflare edge rescuing orphaned Rotimatic robotic flatbread appliances worldwide), Beacon (a production AI Knowledge Assistant connecting large document libraries to Claude via FastMCP and local ChromaDB RAG with sub-second latency and zero cloud data egress), VisionVox (a real-time multimodal accessibility engine on the Gemini Live API), and Smart Email Brain (an autonomous event ingestion pipeline using local Qwen SLMs and n8n). He operates a high-performance bare-metal Proxmox hypervisor server running Linux 7.0 kernel, ZRAM memory compression, and unified Prometheus, Grafana, and Loki observability.
+        Amit is a hands-on builder who maintains production platforms from first principles. He built sfdx-toolkit (an Internal Developer Platform for Salesforce metadata analysis), Beacon (a production AI Knowledge Assistant connecting large document libraries to Claude via FastMCP and local ChromaDB RAG with sub-second latency and zero cloud data egress), VisionVox (a real-time multimodal accessibility engine on the Gemini Live API), and Smart Email Brain (an autonomous event ingestion pipeline using local Qwen SLMs and n8n). He operates a high-performance bare-metal Proxmox hypervisor server running Linux 7.0 kernel, ZRAM memory compression, and unified Prometheus, Grafana, and Loki observability.
   - q: "What is Amit's AI architecture focus?"
     a: |
         Most architects know Salesforce OR AI. Amit bridges both. After 16+ years architecting enterprise Salesforce solutions across 100+ implementations in BFSI, automotive, and manufacturing, he designs intelligent architectures using Agentforce, Data Cloud, and RAG-based systems. He builds autonomous agents with Human-in-the-Loop governance, prompt engineering, and self-hosted private AI infrastructure (Proxmox, local SLMs) for air-gapped enterprise compliance.

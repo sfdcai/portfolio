@@ -244,12 +244,12 @@ export default function PortfolioArchitecturePage() {
 
             <div className="p-4 rounded-xl bg-background/80 border border-border/80 font-mono text-xs space-y-2 mb-4">
               <div className="text-emerald-400">✓ Grounded strictly against Amit's 18+ year master career dossier and verified project logs.</div>
-              <div className="text-emerald-400">✓ Enforces explicit distinction between Genpact enterprise consulting and independent ventures (Rescuematic, sfdx-toolkit).</div>
+              <div className="text-emerald-400">✓ Enforces explicit distinction between Genpact enterprise consulting and independent open-source platforms (sfdx-toolkit, Beacon, VisionVox).</div>
               <div className="text-rose-400">✕ Refuses to invent unverified project roles, false client names, or speculative certifications.</div>
             </div>
 
             <p className="text-xs text-muted-foreground">
-              When an enterprise visitor asks technical questions regarding FCA redress, SAP decoupling, or MQTTS IoT brokers, the model retrieves verified architectural facts directly from the corpus.
+              When an enterprise visitor asks technical questions regarding FCA redress, SAP decoupling, or local RAG pipelines, the model retrieves verified architectural facts directly from the corpus.
             </p>
           </SpotlightCard>
 

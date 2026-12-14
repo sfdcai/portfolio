@@ -157,19 +157,6 @@ projects:
         - DevEx Tooling
       caseStudyUrl: "https://toolkit.amitbhardwaj.co.uk"
       caseStudyLabel: "Try Live App"
-    - title: Rescuematic — Rotimatic Fleet SRE & Cloud Continuity
-      badge: Live · IoT Robotics & SRE
-      badgeBuilding: ""
-      desc: |
-          24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform on AWS EC2 rescuing over 100,000 orphaned Rotimatic robotic flatbread appliances worldwide. Features high-concurrency MQTTS broker (port 8883) with mutual TLS, Python FastAPI async backend, Redis, and Cloudflare Pages edge.
-      tech:
-        - Python FastAPI
-        - MQTTS (TLS 8883)
-        - Redis
-        - AWS EC2
-        - Cloudflare Pages
-      caseStudyUrl: "https://rescuematic.co.uk"
-      caseStudyLabel: "View Platform"
     - title: VisionVox AI Companion
       badge: Live · AI Voice/Vision
       badgeBuilding: ""

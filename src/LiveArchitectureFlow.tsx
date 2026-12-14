@@ -7,7 +7,7 @@ import {
 } from 'lucide-react'
 import { getTechIcon } from './tech-icons'
 
-type FlowMode = 'enterprise' | 'agentforce' | 'rescuematic'
+type FlowMode = 'enterprise' | 'agentforce'
 
 interface FlowConfig {
   id: FlowMode
@@ -63,24 +63,6 @@ const FLOWS: Record<FlowMode, FlowConfig> = {
       { name: 'Agent_Query_Dispatch', payload: { query: 'Analyze FCA contract redress formula discrepancies across 1.03M agreements', toolRequested: 'beacon_vector_search', topK: 5, latencyMs: 142 } },
       { name: 'FastMCP_Tool_Executed', payload: { status: 'SUCCESS', matchesFound: 12, citations: ['ADR-004-Redress.md', 'FCA-PS26-3-Guidance.pdf'], tokenCount: 840 } },
       { name: 'Autonomous_Action_Validated', payload: { confidence: 0.985, policyViolations: 0, humanReviewRequired: false, action: 'AutoDraft_Summary' } }
-    ]
-  },
-  rescuematic: {
-    id: 'rescuematic',
-    title: 'Rescuematic IoT Edge-to-Cloud Telemetry',
-    subtitle: 'Reverse-engineered MQTTS fleet continuity platform for 100,000+ flatbread appliances',
-    badge: 'Port 8883 MQTTS TLS',
-    nodes: [
-      { id: 'edge', name: 'Rotimatic Robot', type: 'Physical Appliance', tech: 'Linux', details: 'Serial RT8966B085 · 3,871 rotis baked', color: '#FCC624' },
-      { id: 'broker', name: 'AWS MQTTS Broker', type: 'Edge Core', tech: 'AWS', details: 'EC2 100.28.34.179 · TLS Handshake :8883', color: '#FF9900' },
-      { id: 'fastapi', name: 'FastAPI Telemetry SRE', type: 'Backend API', tech: 'FastAPI', details: 'Python 3.11 · Keepalive & PID loop monitor', color: '#009688' },
-      { id: 'redis', name: 'Redis 6 State Store', type: 'In-Memory Cache', tech: 'Redis', details: 'Sub-millisecond state · SQLite WAL sync', color: '#DC382D' },
-      { id: 'edgeui', name: 'Cloudflare Pages UI', type: 'Global Edge', tech: 'Cloudflare', details: 'Zero-Spoofing (ADR-002) · Live dashboard', color: '#F38020' }
-    ],
-    sampleEvents: [
-      { name: 'MQTTS_Keepalive_Ping', payload: { serial: 'RT8966B085', keepaliveInterval: 180, platenTempTop: 0.0, platenTempBottom: 0.0, state: 'STANDBY', odometer: 3871 } },
-      { name: 'Baking_Telemetry_Telemetry', payload: { recipeId: 'Atta-WholeWheat-Gold', flourWaterRatio: '1.24:1', pressCycleSeconds: 84, heaterActive: true, pidConfidence: 0.992 } },
-      { name: 'Zero_Spoofing_Assertion', payload: { adr: 'ADR-002', offlinePlatenRender: '— (dash)', fakeTempInjected: false, verifiedBy: 'RescueEngine_v2' } }
     ]
   }
 }

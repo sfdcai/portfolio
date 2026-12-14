@@ -3,7 +3,7 @@ import { Send, Sparkles, ArrowRight } from 'lucide-react'
 import { trackEvent } from './analytics'
 
 const SUGGESTED_QUESTIONS = [
-  { label: '🚀 Independent Ventures vs Genpact', query: 'What is the difference between your enterprise work at Genpact and independent ventures like Rescuematic?' },
+  { label: '🚀 Independent Platforms vs Genpact', query: 'What is the difference between your enterprise work at Genpact and independent platforms like sfdx-toolkit?' },
   { label: '⚡ Private Banking Turnaround', query: 'How did you turn around the UK private banking onboarding in 6 months?' },
   { label: '💎 Diamond Award & Honors', query: 'What corporate awards and honors have you won at Genpact?' },
   { label: '🏛️ SAP S/4HANA Decoupling', query: 'Explain how you decoupled Salesforce from SAP S/4HANA without transaction locks.' },

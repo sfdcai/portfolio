@@ -14,7 +14,6 @@ import {
   Database,
   ExternalLink,
   Layers,
-  Activity,
   Briefcase,
   Award
 } from 'lucide-react'
@@ -190,18 +189,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       keywords: ['sap', 's4hana', 'erp', 'mulesoft', 'integration', 'decoupling', 'danone']
     },
     {
-      id: 'case-rescuematic',
-      title: 'Rescuematic IoT Robotics & Fleet SRE',
-      subtitle: '[Independent Venture] 24/7 AWS EC2 & Cloudflare edge platform rescuing 100k+ Rotimatic machines',
-      category: 'Case Studies',
-      icon: Activity,
-      action: () => {
-        window.open('https://rescuematic.co.uk', '_blank', 'noopener,noreferrer')
-        onClose()
-      },
-      keywords: ['rotimatic', 'mqtts', 'robotics', 'zero-spoofing', 'ec2']
-    },
-    {
       id: 'case-homelab',
       title: 'Bare-Metal Proxmox SRE Stack & Network Lab',
       subtitle: '[Independent Lab] Dell Precision 5520, Linux 7.0 kernel, ZRAM, and Prometheus/Loki observability',
@@ -255,12 +242,12 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     // Contextual Ask Amit AI Queries
     {
       id: 'ask-independent-vs-genpact',
-      title: 'Ask AI: What is the difference between Genpact work and independent ventures like Rescuematic?',
+      title: 'Ask AI: What is the difference between Genpact work and independent platforms like sfdx-toolkit?',
       subtitle: 'Understand the dual profile: Enterprise consulting leader (~80 engineers) vs hands-on builder',
       category: 'Ask Amit AI',
       icon: Bot,
-      action: () => triggerChat('What is the difference between your enterprise work at Genpact and independent ventures like Rescuematic?'),
-      keywords: ['independent', 'ventures', 'genpact', 'rescuematic', 'difference', 'dual']
+      action: () => triggerChat('What is the difference between your enterprise work at Genpact and independent platforms like sfdx-toolkit?'),
+      keywords: ['independent', 'ventures', 'genpact', 'sfdx-toolkit', 'difference', 'dual']
     },
     {
       id: 'ask-turnaround',
@@ -279,15 +266,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
       icon: Bot,
       action: () => triggerChat('Why hire Amit as Head of Platform Engineering?'),
       keywords: ['head', 'director', 'vp', 'leadership', 'why']
-    },
-    {
-      id: 'ask-rescuematic',
-      title: 'Ask AI: How does Rescuematic operate zero-spoofing IoT telemetry?',
-      subtitle: 'Learn about ADR-002, MQTTS TLS port 8883, and fleet continuity',
-      category: 'Ask Amit AI',
-      icon: Bot,
-      action: () => triggerChat('How does Rescuematic enforce zero-spoofing IoT telemetry?'),
-      keywords: ['rescuematic', 'iot', 'adr', 'spoofing', 'telemetry']
     },
     {
       id: 'ask-foundation',

@@ -86,7 +86,7 @@ export async function onRequestContactPost(context: {
       Accept: 'application/json',
     },
     body: JSON.stringify({
-      sender: { name: 'Amit Bhardwaj Portfolio', email: 'support@rescuematic.co.uk' },
+      sender: { name: 'Amit Bhardwaj Portfolio', email: 'amit@amitbhardwaj.co.uk' },
       to: [{ email: toEmail, name: 'Amit Bhardwaj' }],
       replyTo: { email, name },
       subject: `[amitbhardwaj.co.uk] ${subject}`,

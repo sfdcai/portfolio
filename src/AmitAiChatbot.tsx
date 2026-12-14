@@ -43,7 +43,7 @@ What truly sets Amit apart is his rare **"metal-to-cloud" foundation**: he began
 • **Strategic Governance & Scale**: Chairs Architecture Review Boards (EAB) and InfoSec design reviews, governing 100+ business initiatives across multi-disciplinary engineering squads.
 • **High-Stakes Crisis Turnarounds**: Proven track record stepping into distressed enterprise programs in RED status and steering them to GREEN (such as turning around commercial onboarding at a major UK private bank in 6 months).
 • **Decoupled Architecture & Integrations**: Decouples complex multi-cloud ecosystems bridging Salesforce, SAP S/4HANA ERP, MuleSoft, and AWS while strictly protecting the System-of-Record (SoR).
-• **First-Principles Systems Engineering**: Active builder who designs and operates production platforms—including [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) (Internal Developer Platform) and [Rescuematic](https://rescuematic.co.uk) (24/7 cloud continuity platform on AWS EC2 & Cloudflare edge rescuing orphaned Rotimatic flatbread robots worldwide).
+• **First-Principles Systems Engineering**: Active builder who designs and operates production platforms—including [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) (Internal Developer Platform), [VisionVox](https://visionvox.amitbhardwaj.co.uk) (Gemini Live accessibility engine), and Beacon (FastMCP RAG assistant).
 
 Amit is based in London (British Citizen) and is open to conversations regarding **Head of Platform Engineering**, **Enterprise Architect**, **Director of Engineering**, and **Technology Principal** appointments.
 
@@ -333,7 +333,7 @@ This phase solidified his deep programmatic mastery of multitenant runtimes and 
 
 He speaks comfortably to the board and C-suite while maintaining authentic technical credibility with engineers in the trenches.
 
-Would you like to discuss his leadership style or review his production systems like Rescuematic?`,
+Would you like to discuss his leadership style or review his production systems like sfdx-toolkit?`,
     followUps: [
       "Tell me about his pre-sales & RFP experience",
       "Explore the sfdx-toolkit platform",
@@ -427,36 +427,6 @@ Would you like to explore the banking turnaround in more detail or learn about h
     ]
   },
 
-  // 11. RESCUEMATIC & ROTIMATIC CONTINUITY FLEET PLATFORM
-  {
-    id: 'rescuematic',
-    keywords: [
-      'rescuematic', 'rotimatic', 'flatbread', 'roti', 'zimplistic', 'flour', 'kitchen robot', 'appliance',
-      'why did you develop', 'why develop rescuematic', 'what is rescuematic'
-    ],
-    title: 'Rescuematic — 24/7 Cloud Continuity & Telemetry Fleet SRE for Rotimatic Robots',
-    summary: 'Cloud continuity, MQTTS broker, and fleet telemetry SaaS rescuing orphaned Rotimatic flatbread robots worldwide.',
-    content: `### The Story & Architecture Behind Rescuematic ([rescuematic.co.uk](https://rescuematic.co.uk))
-
-**Why Amit Developed Rescuematic:**
-In 2024, Zimplistic (the original manufacturer of the £1,200 **Rotimatic robotic flatbread appliance**) liquidated and shut down all AWS IoT Core cloud servers, Cognito identity endpoints, and companion mobile app backends worldwide. Over **100,000 households globally were left with orphaned, disconnected kitchen robots** that could no longer customize recipes, adjust flour/water ratios, or report error diagnostics when motors jammed.
-
-As a Rotimatic owner whose own appliance has baked **3,871 rotis**, Amit refused to let a functional £1,200 robotic marvel turn into e-waste. He reverse-engineered the proprietary MQTTS (:8883) protocol, TLS handshake, CAN-bus telemetry opcodes, and shadow REST/WSS APIs—building **Rescuematic** as an independent 24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform.
-
-### System Architecture & Technical Depth:
-• **Production Core on AWS EC2**: Backend runs on an AWS EC2 instance (\`100.28.34.179\`, Amazon Linux 2023) executing \`rotimatic-rescue.service\` (Python FastAPI ports 3000/3001/3002, custom high-concurrency MQTTS broker on port 8883, Cognito mock on port 443, Redis 6, SQLite WAL master DB).
-• **Edge Webhooks & Frontends**: Frontends ([rescuematic.co.uk](https://rescuematic.co.uk), [app.rescuematic.co.uk](https://app.rescuematic.co.uk), [admin.rescuematic.co.uk](https://admin.rescuematic.co.uk)) are hosted on Cloudflare Pages edge, routing through Cloudflare Zero Trust Tunnels to the AWS backend.
-• **Dual Ingestion**: Supports both plug-and-play non-technical users via the **Rescue Bridge SBC Nano** (encrypted WireGuard reverse tunnels) and advanced homelab users via **Router DNS Redirection** (OpenWrt dnsmasq)—with zero factory firmware modifications.
-• **ADR-002 Zero-Spoofing Telemetry**: Delivers 100% honest hardware representation—real-time top/bottom platen PID thermal curves, motor torque profiles, and live cooking batches. When disconnected, it cleanly displays \`—\` without injecting fake room temperatures.
-
-Would you like to know more about the MQTTS reverse-engineering or his other production platforms like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk)?`,
-    followUps: [
-      "Explore the sfdx-toolkit platform",
-      "Why hire Amit as Head of Platform Engineering?",
-      "Tell me about his pre-sales & RFP experience"
-    ]
-  },
-
   // 11b. SIDE PROJECTS & APPLIED SYSTEMS ENGINEERING
   {
     id: 'projects',
@@ -465,11 +435,10 @@ Would you like to know more about the MQTTS reverse-engineering or his other pro
       'sfdx-toolkit', 'homelab', 'proxmox', 'linux kernel', 'smart email brain'
     ],
     title: 'Applied Systems Engineering, AI Agents & Production Platforms',
-    summary: 'Beacon (FastMCP RAG), sfdx-toolkit (IDP), Rescuematic (Rotimatic Cloud Continuity), VisionVox (Gemini Live), and bare-metal Proxmox hypervisor cluster.',
+    summary: 'Beacon (FastMCP RAG), sfdx-toolkit (IDP), VisionVox (Gemini Live), and bare-metal Proxmox hypervisor cluster.',
     content: `Amit actively designs, builds, and runs production systems to stay at the cutting edge:
 
 • **Beacon — Production AI Knowledge Assistant**: Connects large enterprise document libraries (180+ technical specs, PRDs, ADRs) to Claude via the Model Context Protocol (FastMCP + ChromaDB local RAG). Enables engineering teams to query complex project knowledge in natural language with sub-second query latency and zero cloud data egress.
-• **[Rescuematic](https://rescuematic.co.uk)**: A 24/7 cloud continuity, diagnostic telemetry, and fleet SRE platform on AWS EC2 & Cloudflare Pages edge that rescues orphaned Rotimatic flatbread robots worldwide following the manufacturer's liquidation.
 • **[sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk)**: A production Internal Developer Platform (IDP) built with TypeScript/React for Salesforce engineering teams. It features real-time metadata dependency visualization, side-by-side XML diffing, and embedded Model Context Protocol (MCP) AI agents.
 • **[VisionVox](https://visionvox.amitbhardwaj.co.uk)**: A low-latency multimodal voice and vision assistant built on the Gemini Multimodal Live API over WebSockets, providing real-time spatial analysis and OCR.
 • **Bare-Metal Proxmox SRE Stack**: Operates a private Dell Precision server running Proxmox VE 9.2 (Linux 7.0 kernel) with ZRAM memory compression, Intel QuickSync iGPU acceleration, and Prometheus/Grafana/Loki observability.
@@ -477,8 +446,8 @@ Would you like to know more about the MQTTS reverse-engineering or his other pro
 Would you like to explore any of these platforms in depth?`,
     followUps: [
       "Tell me about Beacon AI Knowledge Assistant",
-      "What is Rescuematic and why did Amit build it?",
-      "Explore the sfdx-toolkit platform"
+      "Explore the sfdx-toolkit platform",
+      "Explain the private banking onboarding turnaround"
     ]
   },
 
@@ -486,11 +455,11 @@ Would you like to explore any of these platforms in depth?`,
   {
     id: 'independent-vs-genpact',
     keywords: [
-      'difference', 'genpact project', 'rescuematic genpact', 'independent', 'ventures',
-      'related to genpact', 'client or personal', 'side project', 'dual threat', 'why build rescuematic'
+      'difference', 'genpact project', 'independent', 'ventures',
+      'related to genpact', 'client or personal', 'side project', 'dual threat'
     ],
-    title: 'Independent Engineering Ventures vs Genpact Enterprise Mandate',
-    summary: 'Clear distinction between Amit\'s corporate consulting leadership at Genpact (~80 engineers) and his independent engineering ventures (Rescuematic, sfdx-toolkit, Homelab).',
+    title: 'Independent Engineering Platforms vs Genpact Enterprise Mandate',
+    summary: 'Clear distinction between Amit\'s corporate consulting leadership at Genpact (~80 engineers) and his independent open-source platforms (sfdx-toolkit, Beacon, VisionVox, Homelab).',
     content: `### Two Complementary Profiles: Enterprise Leader & Hands-On Builder
 
 Amit operates as a **dual-threat technical leader**—bridging strategic enterprise governance with first-principles systems engineering:
@@ -505,9 +474,8 @@ During his 8+ years at Genpact as **Principal / Senior Solutions Architect**, Am
 
 ---
 
-### 2. Independent Engineering Ventures & Open Source (Built & Operated by Amit)
-**Rescuematic, sfdx-toolkit, VisionVox, and his bare-metal homelab are Amit\'s independent platforms**, created outside of Genpact consulting engagements:
-• **[Rescuematic](https://rescuematic.co.uk)**: Conceived and built independently to rescue over 100,000 orphaned Rotimatic kitchen robots worldwide after the original manufacturer liquidated. Features reverse-engineered MQTTS (port 8883) brokers on AWS EC2, Cloudflare Pages edge, and ADR-002 Zero-Spoofing telemetry. Not affiliated with Genpact or Zimplistic.
+### 2. Independent Open-Source & Personal Engineering Lab (Built & Operated by Amit)
+**sfdx-toolkit, VisionVox, Beacon, and his bare-metal homelab are Amit\'s independent open-source platforms**, created outside of Genpact consulting engagements:
 • **[sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk)**: Open-source developer productivity suite and AST parsing engine for Salesforce DX metadata synchronization.
 • **Bare-Metal Proxmox SRE Lab**: 24/7 dedicated hypervisor cluster running Linux 7.0 kernel, Prometheus/Loki observability, and OpenWrt 2.5GbE mesh routing.
 • **Beacon AI & VisionVox**: Model Context Protocol (FastMCP) RAG assistant and Gemini Live multimodal real-time voice/vision accessibility tools.
@@ -515,7 +483,7 @@ During his 8+ years at Genpact as **Principal / Senior Solutions Architect**, Am
 **Why this matters to employers & clients:**
 Amit is not an "ivory-tower" architect who only produces diagrams. His independent systems prove that he writes production code, understands bare-metal kernel and network mechanics, and operates 24/7 high-availability infrastructure.`,
     followUps: [
-      "What is Rescuematic and why did Amit build it?",
+      "Explore the sfdx-toolkit platform",
       "Explain the private banking onboarding turnaround",
       "Why hire Amit as Head of Platform Engineering?"
     ]
@@ -575,7 +543,7 @@ What brings you here today? I can walk you through:
 • His **crisis turnaround** at a major UK private bank (36 → 10 days, fincrime 76% → 1%)
 • His **pre-sales architecture and multi-million-pound RFP defenses**
 • His **11-year foundational journey before Genpact** (from Linux fleets at Directi to fintech underwriting at Chandra Credit)
-• His work in **automotive retail SaaS**, **FMCG with SAP S/4HANA**, or **production cloud platforms** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk), [Rescuematic](https://rescuematic.co.uk))
+• His work in **automotive retail SaaS**, **FMCG with SAP S/4HANA**, or **production cloud platforms** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk), [VisionVox](https://visionvox.amitbhardwaj.co.uk))
 
 Feel free to ask about any specific project, domain, or technology!`,
       chips: DEFAULT_SUGGESTIONS
@@ -606,7 +574,7 @@ Feel free to ask about any specific project, domain, or technology!`,
   ]
   const mentionsAmitOrWork =
     query.includes('amit') || query.includes('homelab') ||
-    query.includes('rescuematic') || query.includes('sfdx') ||
+    query.includes('sfdx') ||
     query.includes('toolkit') || query.includes('how does he') ||
     query.includes('does he') || query.includes('his experience') ||
     query.includes('how did he') || query.includes('how do you') ||
@@ -621,7 +589,7 @@ I don't generate general-purpose programming snippets, write utility scripts, or
 However, if you're interested in how Amit approaches real-world engineering and automation in production, I'd be glad to discuss:
 • How he engineers **decoupled architectures** between Salesforce and SAP S/4HANA via MuleSoft
 • His production **Python pipelines** (such as his automated homelab synchronizer and zero-quota cloud uploaders)
-• His work designing **event-driven IoT architectures** on AWS EC2 ([Rescuematic](https://rescuematic.co.uk))
+• His **Local RAG & MCP AI Assistant** (Beacon)
 • His **Internal Developer Platform** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk))
 
 Would you like to explore any of his enterprise case studies or system designs?`,
@@ -729,16 +697,6 @@ Would you like to explore any of his enterprise case studies or system designs?`
     return { text: entry.content, chips: entry.followUps }
   }
 
-  // 12. Rescuematic & Rotimatic Robotics Continuity Platform
-  if (
-    query.includes('rescuematic') || query.includes('rotimatic') || query.includes('flatbread') ||
-    query.includes('zimplistic') || query.includes('why did you develop') || query.includes('why develop') ||
-    query.includes('kitchen robot') || query.includes('appliance')
-  ) {
-    const entry = DOSSIER_ENTRIES.find(e => e.id === 'rescuematic')!
-    return { text: entry.content, chips: entry.followUps }
-  }
-
   // 13. Corporate Genpact & Enterprise Governance
   if (query.includes('genpact') || query.includes('senior manager') || query.includes('governance') || query.includes('eab') || query.includes('infosec') || query.includes('80')) {
     const entry = DOSSIER_ENTRIES.find(e => e.id === 'genpact')!
@@ -812,7 +770,7 @@ export default function AmitAiChatbot() {
       sender: 'bot',
       text: `👋 **Hi, I'm Amit Bhardwaj's Digital Twin.**
 
-I can walk you through Amit's 18+ years of technical experience—from his leadership in platform engineering and enterprise governance (~80 engineers at Genpact) to his deep 11-year foundation before Genpact and production platforms like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [Rescuematic](https://rescuematic.co.uk).
+I can walk you through Amit's 18+ years of technical experience—from his leadership in platform engineering and enterprise governance (~80 engineers at Genpact) to his deep 11-year foundation before Genpact and production platforms like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [VisionVox](https://visionvox.amitbhardwaj.co.uk).
 
 What would you like to explore first?`,
       timestamp: 'Just now',
