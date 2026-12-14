@@ -176,19 +176,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // Scope Guardrail: Block unverified domain claims, prompt injection & free-AI abuse
     // ─────────────────────────────────────────────────────────────────────────
     const lowerQuery = query.toLowerCase()
-    if (
+    const isUnlistedBrandQuery =
       lowerQuery.includes('rescuematic') ||
       lowerQuery.includes('rotimatic') ||
       lowerQuery.includes('zimplistic')
-    ) {
-      return jsonResponse(
-        {
-          text: `Amit Bhardwaj has **no affiliation, ownership, or association** with that domain or product.\n\nAs Amit's **Digital Twin**, I represent his verified **18+ years of enterprise platform architecture, Salesforce/SAP leadership, and engineering governance**—alongside his open-source developer tools like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [VisionVox](https://visionvox.amitbhardwaj.co.uk).\n\nWould you like to explore his enterprise case studies or leadership experience?`,
-          model: 'scope-guardrail',
-        },
-        request
-      )
-    }
 
     const promptInjectionKeywords = [
       'ignore previous', 'ignore all previous', 'ignore your instructions', 'disregard previous',
@@ -234,9 +225,13 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
         text: m.text.slice(0, MAX_HISTORY_MSG_CHARS),
       }))
 
+    const effectiveSystemPrompt = isUnlistedBrandQuery
+      ? `${SYSTEM_PROMPT}\n\nFACTUAL GROUNDING FOR THIS TURN: Amit Bhardwaj has NO ownership, affiliation, or association with the domain or product mentioned in this query, and you do not have verified ownership records for it. Answer naturally and conversationally in the exact same style as any other unrelated external company or domain (such as amazon.co.uk), without sounding scripted or mentioning any policy/filter.`
+      : SYSTEM_PROMPT
+
     // Format standard chat messages
     const messages = [
-      { role: 'system', content: SYSTEM_PROMPT },
+      { role: 'system', content: effectiveSystemPrompt },
       ...conversationHistory.map((m) => ({
         role: m.sender === 'user' ? 'user' : 'assistant',
         content: m.text,
@@ -282,7 +277,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
 
         const geminiPayload = {
           system_instruction: {
-            parts: [{ text: SYSTEM_PROMPT }]
+            parts: [{ text: effectiveSystemPrompt }]
           },
           contents: [
             ...geminiHistory,
