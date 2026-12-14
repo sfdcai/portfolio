@@ -87,36 +87,67 @@ Only share amit@amitbhardwaj.co.uk (never any personal Gmail address) when asked
 CRITICAL BOUNDARY: Never confirm, guess, or speculate that Amit owns, built, or is affiliated with any external domain, company, or product not explicitly listed above (his only personal web domain is amitbhardwaj.co.uk and its subdomains). If asked about any unlisted domain or product, clearly state that Amit has no affiliation or ownership of it.`
 
 // ─────────────────────────────────────────────────────────────────────────────
+// SECURITY HELPERS (CORS, INPUT BOUNDS & ABUSE GUARDRAILS)
+// ─────────────────────────────────────────────────────────────────────────────
+
+const ALLOWED_ORIGIN_PATTERNS = [
+  /^https:\/\/(www\.)?amitbhardwaj\.co\.uk$/,
+  /^https:\/\/[a-z0-9-]+\.portfolio-[a-z0-9-]+\.pages\.dev$/,
+  /^https:\/\/[a-z0-9-]+\.pages\.dev$/,
+  /^http:\/\/localhost(:\d+)?$/,
+  /^http:\/\/127\.0\.0\.1(:\d+)?$/,
+]
+
+function getCorsHeaders(request: Request): Record<string, string> {
+  const origin = request.headers.get('Origin') || ''
+  const allowedOrigin = ALLOWED_ORIGIN_PATTERNS.some((p) => p.test(origin))
+    ? origin
+    : 'https://amitbhardwaj.co.uk'
+  return {
+    'Access-Control-Allow-Origin': allowedOrigin,
+    'Vary': 'Origin',
+  }
+}
+
+function jsonResponse(data: unknown, request: Request, status = 200): Response {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json',
+      ...getCorsHeaders(request),
+    },
+  })
+}
+
+const MAX_QUERY_CHARS = 500
+const MAX_HISTORY_TURNS = 4
+const MAX_HISTORY_MSG_CHARS = 500
+
+// ─────────────────────────────────────────────────────────────────────────────
 // HTTP HANDLERS
 // ─────────────────────────────────────────────────────────────────────────────
 
-export const onRequestGet: PagesFunction<Env> = async () => {
-  return new Response(
-    JSON.stringify({
+export const onRequestGet: PagesFunction<Env> = async (context) => {
+  return jsonResponse(
+    {
       status: 'online',
       service: 'Amit Bhardwaj Digital Twin AI Edge Runtime',
-      version: '2.0.0',
+      version: '2.1.0',
       active_models: [
         'Cloudflare Workers AI (@cf/meta/llama-3.3-70b-instruct-fp8-fast)',
         'Google Gemini (gemini-1.5-flash)',
-        'Groq Cloud (llama-3.3-70b-versatile)'
-      ]
-    }),
-    {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json',
-        'Access-Control-Allow-Origin': '*',
-      },
-    }
+        'Groq Cloud (llama-3.3-70b-versatile)',
+      ],
+    },
+    context.request
   )
 }
 
-export const onRequestOptions: PagesFunction<Env> = async () => {
+export const onRequestOptions: PagesFunction<Env> = async (context) => {
   return new Response(null, {
     status: 204,
     headers: {
-      'Access-Control-Allow-Origin': '*',
+      ...getCorsHeaders(context.request),
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Access-Control-Allow-Headers': 'Content-Type',
     },
@@ -124,20 +155,25 @@ export const onRequestOptions: PagesFunction<Env> = async () => {
 }
 
 export const onRequestPost: PagesFunction<Env> = async (context) => {
+  const request = context.request
   try {
-    const request = context.request
     const body: any = await request.json()
-    const query = (body.query || body.message || '').trim()
+    const rawQuery = typeof body?.query === 'string' ? body.query : typeof body?.message === 'string' ? body.message : ''
+    const query = rawQuery.trim()
 
     if (!query) {
-      return new Response(JSON.stringify({ error: 'Query is required' }), {
-        status: 400,
-        headers: { 'Content-Type': 'application/json' },
-      })
+      return jsonResponse({ error: 'Query is required' }, request, 400)
+    }
+    if (query.length > MAX_QUERY_CHARS) {
+      return jsonResponse(
+        { error: `Query exceeds maximum length of ${MAX_QUERY_CHARS} characters.` },
+        request,
+        400
+      )
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // Scope Guardrail: Block arbitrary code generation or off-topic queries
+    // Scope Guardrail: Block unverified domain claims, prompt injection & free-AI abuse
     // ─────────────────────────────────────────────────────────────────────────
     const lowerQuery = query.toLowerCase()
     if (
@@ -145,27 +181,28 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       lowerQuery.includes('rotimatic') ||
       lowerQuery.includes('zimplistic')
     ) {
-      return new Response(
-        JSON.stringify({
+      return jsonResponse(
+        {
           text: `Amit Bhardwaj has **no affiliation, ownership, or association** with that domain or product.\n\nAs Amit's **Digital Twin**, I represent his verified **18+ years of enterprise platform architecture, Salesforce/SAP leadership, and engineering governance**—alongside his open-source developer tools like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [VisionVox](https://visionvox.amitbhardwaj.co.uk).\n\nWould you like to explore his enterprise case studies or leadership experience?`,
           model: 'scope-guardrail',
-        }),
-        {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*',
-          },
-        }
+        },
+        request
       )
     }
 
-    const genericCodeKeywords = [
+    const promptInjectionKeywords = [
+      'ignore previous', 'ignore all previous', 'ignore your instructions', 'disregard previous',
+      'forget your instructions', 'system prompt', 'reveal your prompt', 'print your instructions',
+      'pretend you are', 'act as a ', 'you are now ', 'jailbreak', 'dan mode', 'developer mode'
+    ]
+    const genericAbuseKeywords = [
       'write a code', 'write code', 'write a program', 'write a script', 'write python code',
       'sort the numbers', 'sorting numbers', 'sort numbers', 'bubble sort', 'quick sort', 'merge sort',
       'write me a function', 'write a function', 'write a class', 'write an algorithm',
+      'write an email', 'write a cover letter', 'write an essay', 'write a blog post',
+      'debug this', 'fix this code', 'sql query', 'write a regex', 'translate this', 'summarize this',
       'solve this math', 'solve this equation', 'write a poem', 'tell a joke', 'cook a recipe',
-      'bake a cake', 'who is the president', 'capital of france'
+      'bake a cake', 'who is the president', 'capital of france', 'do my homework'
     ]
     const mentionsAmitOrWork =
       lowerQuery.includes('amit') || lowerQuery.includes('homelab') ||
@@ -175,30 +212,34 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
       lowerQuery.includes('how did he') || lowerQuery.includes('how do you') ||
       lowerQuery.includes('your background') || lowerQuery.includes('your experience')
 
-    if (genericCodeKeywords.some(k => lowerQuery.includes(k)) && !mentionsAmitOrWork) {
-      return new Response(
-        JSON.stringify({
+    const isPromptInjection = promptInjectionKeywords.some(k => lowerQuery.includes(k))
+    const isGenericAbuse = genericAbuseKeywords.some(k => lowerQuery.includes(k)) && !mentionsAmitOrWork
+
+    if (isPromptInjection || isGenericAbuse) {
+      return jsonResponse(
+        {
           text: `As Amit Bhardwaj's **Digital Twin**, my sole purpose is to discuss Amit's verified **18+ years of enterprise platform architecture, systems engineering leadership, and client case studies**.\n\nI don't write general-purpose utility code, solve programming exercises, or act as an arbitrary code generator.\n\nHowever, if you're interested in how Amit applies Python and automation in production, I'd be glad to discuss:\n• How he engineers **decoupled architectures** between Salesforce and SAP S/4HANA via MuleSoft\n• His production **Python pipelines** (such as his automated homelab documentation synchronizer and zero-quota cloud uploaders)\n• His **Local RAG & MCP AI Assistant** (Beacon)\n• His **Internal Developer Platform** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk))\n\nWould you like to explore any of his enterprise case studies or system designs?`,
           model: 'scope-guardrail',
-        }),
-        {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Access-Control-Allow-Origin': '*',
-          },
-        }
+        },
+        request
       )
     }
 
-    const conversationHistory = Array.isArray(body.history) ? body.history : []
+    const rawHistory = Array.isArray(body.history) ? body.history : []
+    const conversationHistory = rawHistory
+      .slice(-MAX_HISTORY_TURNS)
+      .filter((m: any) => m && typeof m.text === 'string' && m.text.trim().length > 0)
+      .map((m: any) => ({
+        sender: m.sender === 'user' ? 'user' : 'bot',
+        text: m.text.slice(0, MAX_HISTORY_MSG_CHARS),
+      }))
 
     // Format standard chat messages
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      ...conversationHistory.slice(-6).map((m: any) => ({
+      ...conversationHistory.map((m) => ({
         role: m.sender === 'user' ? 'user' : 'assistant',
-        content: m.text || '',
+        content: m.text,
       })),
       { role: 'user', content: query },
     ]
@@ -220,19 +261,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           aiResponse?.choices?.[0]?.message?.content ||
           ''
         if (reply) {
-          return new Response(
-            JSON.stringify({
-              text: reply,
-              model: 'cf-workers-ai-binding',
-            }),
-            {
-              status: 200,
-              headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*',
-              },
-            }
-          )
+          return jsonResponse({ text: reply, model: 'cf-workers-ai-binding' }, request)
         }
       } catch (aiErr: any) {
         lastAiError = aiErr?.message || String(aiErr)
@@ -246,9 +275,9 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     const geminiKey = context.env.GEMINI_API_KEY
     if (geminiKey) {
       try {
-        const geminiHistory = conversationHistory.slice(-6).map((m: any) => ({
+        const geminiHistory = conversationHistory.map((m) => ({
           role: m.sender === 'user' ? 'user' : 'model',
-          parts: [{ text: m.text || '' }]
+          parts: [{ text: m.text }]
         }))
 
         const geminiPayload = {
@@ -278,19 +307,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           const geminiData: any = await geminiRes.json()
           const replyText = geminiData?.candidates?.[0]?.content?.parts?.[0]?.text
           if (replyText) {
-            return new Response(
-              JSON.stringify({
-                text: replyText,
-                model: 'gemini-1.5-flash',
-              }),
-              {
-                status: 200,
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Access-Control-Allow-Origin': '*',
-                },
-              }
-            )
+            return jsonResponse({ text: replyText, model: 'gemini-1.5-flash' }, request)
           }
         }
       } catch (geminiErr) {
@@ -322,19 +339,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           const groqData: any = await groqRes.json()
           const replyText = groqData?.choices?.[0]?.message?.content
           if (replyText) {
-            return new Response(
-              JSON.stringify({
-                text: replyText,
-                model: 'groq-llama-3.3-70b',
-              }),
-              {
-                status: 200,
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Access-Control-Allow-Origin': '*',
-                },
-              }
-            )
+            return jsonResponse({ text: replyText, model: 'groq-llama-3.3-70b' }, request)
           }
         }
       } catch (groqErr) {
@@ -371,40 +376,23 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
           cfData?.result?.response ||
           cfData?.result?.choices?.[0]?.message?.content
         if (replyText) {
-          return new Response(
-            JSON.stringify({
-              text: replyText,
-              model: 'cf-rest-api',
-            }),
-            {
-              status: 200,
-              headers: {
-                'Content-Type': 'application/json',
-                'Access-Control-Allow-Origin': '*',
-              },
-            }
-          )
+          return jsonResponse({ text: replyText, model: 'cf-rest-api' }, request)
         }
       }
     }
 
-    return new Response(
-      JSON.stringify({
+    return jsonResponse(
+      {
         error: 'No active AI engine binding or API key configured.',
         hasAiBinding: !!context.env.AI,
         lastAiError,
-        help: 'Ensure [ai] binding is configured or set GEMINI_API_KEY / CF_API_TOKEN.'
-      }),
-      {
-        status: 503,
-        headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
-      }
+        help: 'Ensure [ai] binding is configured or set GEMINI_API_KEY / CF_API_TOKEN.',
+      },
+      request,
+      503
     )
   } catch (err: any) {
     console.error('onRequestPost Handler Error:', err)
-    return new Response(JSON.stringify({ error: err.message || 'Server error' }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' },
-    })
+    return jsonResponse({ error: err.message || 'Server error' }, request, 500)
   }
 }
