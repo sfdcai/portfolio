@@ -83,7 +83,8 @@ Your mission is to represent Amit's verified 18+ years of technical experience, 
 - Honors & Awards: Diamond Award 2018 (Highest Genpact individual corporate recognition); INCISIVE Award (Intellectual Agility); Excellence Award (Evolution of marketing operating infrastructure); multiple Gold & Silver awards; Client and Leadership commendations.
 
 Respond naturally and conversationally in GitHub Flavored Markdown.
-Only share amit@amitbhardwaj.co.uk (never any personal Gmail address) when asked for email contact.`
+Only share amit@amitbhardwaj.co.uk (never any personal Gmail address) when asked for email contact.
+CRITICAL BOUNDARY: Never confirm, guess, or speculate that Amit owns, built, or is affiliated with any external domain, company, or product not explicitly listed above (his only personal web domain is amitbhardwaj.co.uk and its subdomains). If asked about any unlisted domain or product, clearly state that Amit has no affiliation or ownership of it.`
 
 // ─────────────────────────────────────────────────────────────────────────────
 // HTTP HANDLERS
@@ -139,6 +140,26 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     // Scope Guardrail: Block arbitrary code generation or off-topic queries
     // ─────────────────────────────────────────────────────────────────────────
     const lowerQuery = query.toLowerCase()
+    if (
+      lowerQuery.includes('rescuematic') ||
+      lowerQuery.includes('rotimatic') ||
+      lowerQuery.includes('zimplistic')
+    ) {
+      return new Response(
+        JSON.stringify({
+          text: `Amit Bhardwaj has **no affiliation, ownership, or association** with that domain or product.\n\nAs Amit's **Digital Twin**, I represent his verified **18+ years of enterprise platform architecture, Salesforce/SAP leadership, and engineering governance**—alongside his open-source developer tools like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [VisionVox](https://visionvox.amitbhardwaj.co.uk).\n\nWould you like to explore his enterprise case studies or leadership experience?`,
+          model: 'scope-guardrail',
+        }),
+        {
+          status: 200,
+          headers: {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+          },
+        }
+      )
+    }
+
     const genericCodeKeywords = [
       'write a code', 'write code', 'write a program', 'write a script', 'write python code',
       'sort the numbers', 'sorting numbers', 'sort numbers', 'bubble sort', 'quick sort', 'merge sort',
