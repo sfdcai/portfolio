@@ -1,0 +1,113 @@
+{
+  "id": "awards",
+  "slug": "awards",
+  "title": "Earn the Genpact Diamond Award: Architecture & Verification",
+  "description": "Discover how to meet Genpact’s Diamond Award standards using Salesforce‑centric architecture, AI agents, and rigorous verification. Real‑world steps, configs, and a CTA to view case studies.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "category": "Enterprise Architecture",
+  "tags": [
+    "salesforce architect",
+    "agentforce",
+    "ai agents",
+    "enterprise architecture",
+    "llm governance"
+  ],
+  "action": "expand",
+  "target_url": "/awards",
+  "tldr": "The Genpact Diamond Award recognises enterprises that combine robust, scalable architecture with disciplined verification. By aligning Salesforce and Agentforce designs to Genpact’s four pillars—strategic alignment, data integrity, automation, and governance—you can build an end‑to‑end solution, embed automated test suites, enforce LLM policies, and document outcomes. Follow the step‑by‑step framework below, then showcase your results in a case‑study to claim the award.",
+  "sections": [
+    {
+      "heading": "1. Decode the Genpact Diamond Award Criteria",
+      "body": "Genpact evaluates submissions against four measurable pillars:\n\n* **Strategic Alignment** – Architecture must map directly to business outcomes (revenue lift, cost reduction, or risk mitigation). Use Salesforce Opportunity and Revenue Forecast objects to capture KPI targets.\n* **Data Integrity & Governance** – End‑to‑end data lineage, master‑data management, and LLM policy enforcement are mandatory. Leverage Salesforce Shield for field‑level encryption and set up an LLM governance matrix in Agentforce.\n* **Automation & Scalability** – Deploy declarative flows, Apex‑based micro‑services, and AI‑driven agents that can handle 10k+ concurrent transactions. Document scaling tests in a performance‑testing sandbox.\n* **Verification Rigor** – Provide a verification framework that includes unit tests, integration tests, and AI‑model validation. Use Salesforce DX for CI/CD pipelines and integrate with GitHub Actions for automated test execution.\n\nUnderstanding these pillars lets you design a checklist that maps every technical decision to an award requirement."
+    },
+    {
+      "heading": "2. Build a Salesforce‑Centric Architecture with Agentforce",
+      "body": "Start with a modular, event‑driven design:\n\n1. **Core Data Model** – Extend the standard Account‑Contact‑Opportunity schema with custom objects for \"Agent Interaction\" and \"LLM Prompt Log\". Enable field history tracking for auditability.\n2. **Integration Layer** – Use Salesforce Change Data Capture (CDC) to push real‑time events to an Event‑Driven Architecture (EDA) built on MuleSoft. Route events to Agentforce where AI agents enrich the data (e.g., sentiment analysis, next‑best‑action recommendations).\n3. **AI Agent Orchestration** – Deploy Agentforce bots as Apex‑callable services. Example Apex wrapper:\n```apex\npublic with sharing class AgentService {\n    @AuraEnabled(cacheable=true)\n    public static String invokeAgent(String prompt) {\n        return Agentforce.invoke('sales_assistant', prompt);\n    }\n}\n```\n4. **Scalability** – Configure Platform Cache for session‑level data and enable Salesforce Hyperforce for geographic redundancy. Run a load test with JMeter simulating 12,000 concurrent API calls; record response times < 300 ms.\n5. **Governance** – Define an LLM policy JSON stored in Custom Metadata:\n```json\n{\n  \"allowedModels\": [\"gpt‑4o\", \"claude‑3\"],\n  \"maxTokens\": 2000,\n  \"sensitiveDataMask\": true\n}\n```\nAgentforce reads this at runtime, ensuring compliance before each inference."
+    },
+    {
+      "heading": "3. Verification Framework – Automated Tests & LLM Governance",
+      "body": "Verification is the linchpin for the Diamond Award. Implement three layers:\n\n* **Unit Tests** – Write Apex test classes covering >90 % of code. Example for the AgentService wrapper:\n```apex\n@IsTest\nprivate class AgentServiceTest {\n    static testMethod void testInvokeAgent() {\n        Test.startTest();\n        String result = AgentService.invokeAgent('What is the forecast?');\n        Test.stopTest();\n        System.assertNotEquals(null, result);\n    }\n}\n```\n* **Integration Tests** – Use Salesforce DX to spin up a scratch org, deploy metadata, then run a Postman collection that validates end‑to‑end flows (Opportunity creation → Agent enrichment → LLM policy enforcement). Capture results in a JUnit XML report for the CI pipeline.\n* **LLM Validation Suite** – Create a scripted test harness that sends a set of 100 prompts to each approved model, checks token usage, verifies that no PII leaks, and asserts that the response confidence score exceeds 0.85. Store results in a custom object \"LLM_Test_Result\" for audit.\n\nAll test artifacts are version‑controlled in Git. Configure a GitHub Action that triggers on every PR, runs the full suite, and blocks merges if coverage drops below the threshold.\n\nFinally, produce a Verification Dossier: a PDF that aggregates test logs, performance charts, and governance compliance tables. This dossier is a mandatory appendix for the award submission."
+    },
+    {
+      "heading": "4. Deliver the Award‑Winning Solution & Next Steps",
+      "body": "With architecture and verification in place, focus on presentation:\n\n1. **Executive Dashboard** – Build a Lightning App Page that visualises KPI impact (e.g., 18 % revenue uplift, 30 % reduction in manual data entry). Use Einstein Analytics to surface trend lines.\n2. **Case‑Study Pack** – Document the problem statement, solution design, verification methodology, and measurable outcomes. Include code snippets, performance graphs, and the Verification Dossier.\n3. **Submission Checklist** – Align each artifact to the four Genpact pillars. Use a simple checklist template in Confluence to track completeness.\n4. **CTA** – Invite stakeholders to explore similar successes. Direct readers to the curated collection of proven implementations: **[View Case Studies & Architecture](/case-studies)**.\n\nBy following this end‑to‑end playbook, you not only satisfy Genpact’s rigorous standards but also future‑proof your Salesforce ecosystem for AI‑driven growth."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What makes the Genpact Diamond Award different from other architecture awards?",
+      "a": "Genpact emphasizes a blend of business impact, data governance, automation scale, and verifiable testing. Unlike purely design‑focused awards, it requires concrete KPI evidence and a documented verification framework."
+    },
+    {
+      "q": "Can I use non‑Salesforce platforms and still qualify?",
+      "a": "Yes, but the solution must integrate with Salesforce as the central CRM. Hybrid architectures that combine MuleSoft, AWS, or Azure are acceptable as long as they expose the required data model and verification artifacts."
+    },
+    {
+      "q": "How much test coverage is expected for the verification dossier?",
+      "a": "Genpact expects >90 % Apex code coverage, full integration‑test pass rates, and a dedicated LLM validation suite that demonstrates zero PII leakage across all approved models."
+    }
+  ],
+  "cta": {
+    "label": "View Case Studies & Architecture",
+    "href": "/case-studies"
+  },
+  "content": "**TL;DR:** The Genpact Diamond Award recognises enterprises that combine robust, scalable architecture with disciplined verification. By aligning Salesforce and Agentforce designs to Genpact’s four pillars—strategic alignment, data integrity, automation, and governance—you can build an end‑to‑end solution, embed automated test suites, enforce LLM policies, and document outcomes. Follow the step‑by‑step framework below, then showcase your results in a case‑study to claim the award.\n\n## 1. Decode the Genpact Diamond Award Criteria\n\nGenpact evaluates submissions against four measurable pillars:\n\n* **Strategic Alignment** – Architecture must map directly to business outcomes (revenue lift, cost reduction, or risk mitigation). Use Salesforce Opportunity and Revenue Forecast objects to capture KPI targets.\n* **Data Integrity & Governance** – End‑to‑end data lineage, master‑data management, and LLM policy enforcement are mandatory. Leverage Salesforce Shield for field‑level encryption and set up an LLM governance matrix in Agentforce.\n* **Automation & Scalability** – Deploy declarative flows, Apex‑based micro‑services, and AI‑driven agents that can handle 10k+ concurrent transactions. Document scaling tests in a performance‑testing sandbox.\n* **Verification Rigor** – Provide a verification framework that includes unit tests, integration tests, and AI‑model validation. Use Salesforce DX for CI/CD pipelines and integrate with GitHub Actions for automated test execution.\n\nUnderstanding these pillars lets you design a checklist that maps every technical decision to an award requirement.\n\n## 2. Build a Salesforce‑Centric Architecture with Agentforce\n\nStart with a modular, event‑driven design:\n\n1. **Core Data Model** – Extend the standard Account‑Contact‑Opportunity schema with custom objects for \"Agent Interaction\" and \"LLM Prompt Log\". Enable field history tracking for auditability.\n2. **Integration Layer** – Use Salesforce Change Data Capture (CDC) to push real‑time events to an Event‑Driven Architecture (EDA) built on MuleSoft. Route events to Agentforce where AI agents enrich the data (e.g., sentiment analysis, next‑best‑action recommendations).\n3. **AI Agent Orchestration** – Deploy Agentforce bots as Apex‑callable services. Example Apex wrapper:\n```apex\npublic with sharing class AgentService {\n    @AuraEnabled(cacheable=true)\n    public static String invokeAgent(String prompt) {\n        return Agentforce.invoke('sales_assistant', prompt);\n    }\n}\n```\n4. **Scalability** – Configure Platform Cache for session‑level data and enable Salesforce Hyperforce for geographic redundancy. Run a load test with JMeter simulating 12,000 concurrent API calls; record response times < 300 ms.\n5. **Governance** – Define an LLM policy JSON stored in Custom Metadata:\n```json\n{\n  \"allowedModels\": [\"gpt‑4o\", \"claude‑3\"],\n  \"maxTokens\": 2000,\n  \"sensitiveDataMask\": true\n}\n```\nAgentforce reads this at runtime, ensuring compliance before each inference.\n\n## 3. Verification Framework – Automated Tests & LLM Governance\n\nVerification is the linchpin for the Diamond Award. Implement three layers:\n\n* **Unit Tests** – Write Apex test classes covering >90 % of code. Example for the AgentService wrapper:\n```apex\n@IsTest\nprivate class AgentServiceTest {\n    static testMethod void testInvokeAgent() {\n        Test.startTest();\n        String result = AgentService.invokeAgent('What is the forecast?');\n        Test.stopTest();\n        System.assertNotEquals(null, result);\n    }\n}\n```\n* **Integration Tests** – Use Salesforce DX to spin up a scratch org, deploy metadata, then run a Postman collection that validates end‑to‑end flows (Opportunity creation → Agent enrichment → LLM policy enforcement). Capture results in a JUnit XML report for the CI pipeline.\n* **LLM Validation Suite** – Create a scripted test harness that sends a set of 100 prompts to each approved model, checks token usage, verifies that no PII leaks, and asserts that the response confidence score exceeds 0.85. Store results in a custom object \"LLM_Test_Result\" for audit.\n\nAll test artifacts are version‑controlled in Git. Configure a GitHub Action that triggers on every PR, runs the full suite, and blocks merges if coverage drops below the threshold.\n\nFinally, produce a Verification Dossier: a PDF that aggregates test logs, performance charts, and governance compliance tables. This dossier is a mandatory appendix for the award submission.\n\n## 4. Deliver the Award‑Winning Solution & Next Steps\n\nWith architecture and verification in place, focus on presentation:\n\n1. **Executive Dashboard** – Build a Lightning App Page that visualises KPI impact (e.g., 18 % revenue uplift, 30 % reduction in manual data entry). Use Einstein Analytics to surface trend lines.\n2. **Case‑Study Pack** – Document the problem statement, solution design, verification methodology, and measurable outcomes. Include code snippets, performance graphs, and the Verification Dossier.\n3. **Submission Checklist** – Align each artifact to the four Genpact pillars. Use a simple checklist template in Confluence to track completeness.\n4. **CTA** – Invite stakeholders to explore similar successes. Direct readers to the curated collection of proven implementations: **[View Case Studies & Architecture](/case-studies)**.\n\nBy following this end‑to‑end playbook, you not only satisfy Genpact’s rigorous standards but also future‑proof your Salesforce ecosystem for AI‑driven growth.\n\n## Frequently Asked Questions\n\n### What makes the Genpact Diamond Award different from other architecture awards?\n\nGenpact emphasizes a blend of business impact, data governance, automation scale, and verifiable testing. Unlike purely design‑focused awards, it requires concrete KPI evidence and a documented verification framework.\n\n### Can I use non‑Salesforce platforms and still qualify?\n\nYes, but the solution must integrate with Salesforce as the central CRM. Hybrid architectures that combine MuleSoft, AWS, or Azure are acceptable as long as they expose the required data model and verification artifacts.\n\n### How much test coverage is expected for the verification dossier?\n\nGenpact expects >90 % Apex code coverage, full integration‑test pass rates, and a dedicated LLM validation suite that demonstrates zero PII leakage across all approved models.\n\n## Next Steps\n\n[View Case Studies & Architecture](/case-studies)\n",
+  "linkedin_highlights": [
+    {
+      "id": 3,
+      "topic": "What Happens to Salesforce If RSA-2048 Encryption Has Been Cracked?",
+      "source_title": "What Happens to Salesforce If RSA-2048 Encryption Has Been Cracked?",
+      "source_url": "https://www.salesforceben.com/what-happens-to-salesforce-if-rsa-2048-encryption-has-been-cracked/",
+      "excerpt": "Rumors that RSA‑2048 has been broken are circulating, and the fallout for a platform like Salesforce would be immediate and concrete. Our encryption layer relies on RSA‑2048 for TLS handshakes, SAML assertions, and data‑at‑rest key wrapping. If the algorithm’s security margin col",
+      "impressions": 2290,
+      "likes": 5,
+      "comments": 0,
+      "posted_at": "2026-12-02T11:51:28.469353+00:00"
+    },
+    {
+      "id": 10,
+      "topic": "Salesforce’s 30-Day Token Limit: Are Your Integrations at Risk?",
+      "source_title": "Salesforce’s 30-Day Token Limit: Are Your Integrations at Risk?",
+      "source_url": "https://www.salesforceben.com/salesforces-30-day-token-limit-are-your-integrations-at-risk/",
+      "excerpt": "Salesforce Ben just reminded us that every OAuth token now has a hard 30‑day expiry. Once the window closes, any integration still holding the token will hit authentication errors until it’s refreshed.\n\nFor batch‑oriented middleware or long‑running ETL pipelines, this change can",
+      "impressions": 1411,
+      "likes": 9,
+      "comments": 3,
+      "posted_at": "2026-12-03T13:15:15.613492+00:00"
+    },
+    {
+      "id": 11,
+      "topic": "OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your CRM",
+      "source_title": "Article Breakdown (openai.com)",
+      "source_url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "excerpt": "When ChatGPT and Codex sit directly inside Salesforce workflows, permissions become your real architecture boundary.\n\nOpenAI and Salesforce are expanding their integration—letting ChatGPT query Sales, Service, Marketing, and Revenue Cloud while rolling out Codex to Apex and Flow",
+      "impressions": 238,
+      "likes": 1,
+      "comments": 2,
+      "posted_at": "2026-12-08T09:15:27.674486+00:00"
+    },
+    {
+      "id": 12,
+      "topic": "Thursday Deep-Dive: Architecture Behind OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your C",
+      "source_title": "Thursday Deep-Dive: Architecture Behind OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your C",
+      "source_url": "",
+      "excerpt": "Permissions—not prompts—are the real firewall when ChatGPT and Codex sit inside Salesforce.\n\nOpenAI and Salesforce are now letting ChatGPT query Sales, Service, Marketing and Revenue Cloud, while Codex is exposed to Apex and Flow developers. The bottleneck shifts from model quali",
+      "impressions": 205,
+      "likes": 4,
+      "comments": 6,
+      "posted_at": "2026-12-10T13:15:17.892228+00:00"
+    },
+    {
+      "id": 13,
+      "topic": "42% of Salesforce Developers Rank Agentforce as Their Weakest Area",
+      "source_title": "42% of Salesforce Developers Rank Agentforce as Their Weakest Area",
+      "source_url": "https://www.salesforceben.com/42-of-salesforce-developers-rank-agentforce-as-their-weakest-area/",
+      "excerpt": "Most teams treat Agentforce like a fancy UI layer and forget the underlying security model.\n\nSalesforce Ben’s latest developer pulse shows **42%** of Salesforce developers rank Agentforce as their weakest area. The gap isn’t about code complexity — it’s about governance: field-le",
+      "impressions": 0,
+      "likes": 0,
+      "comments": 0,
+      "posted_at": "2026-12-15T13:15:19.565653+00:00"
+    }
+  ]
+}
