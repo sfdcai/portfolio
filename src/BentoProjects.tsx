@@ -176,20 +176,12 @@ export default function BentoProjects() {
 
                 <div className="pt-3 border-t border-border/40 flex items-center justify-between gap-2">
                   <button
-                    onClick={() => triggerChat('Why did Amit build sfdx-toolkit and how does it optimize enterprise Salesforce developer experience?')}
+                    onClick={() => triggerChat('Why did Amit build an enterprise Salesforce IDP and how does it optimize developer experience?')}
                     className="text-[11px] text-primary hover:underline flex items-center gap-1 cursor-pointer truncate"
                   >
                     <Bot className="w-3 h-3 shrink-0" />
                     Ask AI: Why build an IDP?
                   </button>
-                  <a
-                    href="https://toolkit.amitbhardwaj.co.uk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80 shrink-0"
-                  >
-                    Try App <ChevronRight className="w-3.5 h-3.5" />
-                  </a>
                 </div>
               </SpotlightCard>
 
@@ -305,14 +297,6 @@ export default function BentoProjects() {
                     <Bot className="w-3.5 h-3.5" />
                     Ask AI: How does Beacon implement MCP RAG?
                   </button>
-                  <a
-                    href="https://toolkit.amitbhardwaj.co.uk"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:text-primary/80"
-                  >
-                    View Architecture <ChevronRight className="w-3.5 h-3.5" />
-                  </a>
                 </div>
               </SpotlightCard>
 

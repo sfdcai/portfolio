@@ -43,7 +43,7 @@ What truly sets Amit apart is his rare **"metal-to-cloud" foundation**: he began
 • **Strategic Governance & Scale**: Chairs Architecture Review Boards (EAB) and InfoSec design reviews, governing 100+ business initiatives across multi-disciplinary engineering squads.
 • **High-Stakes Crisis Turnarounds**: Proven track record stepping into distressed enterprise programs in RED status and steering them to GREEN (such as turning around commercial onboarding at a major UK private bank in 6 months).
 • **Decoupled Architecture & Integrations**: Decouples complex multi-cloud ecosystems bridging Salesforce, SAP S/4HANA ERP, MuleSoft, and AWS while strictly protecting the System-of-Record (SoR).
-• **First-Principles Systems Engineering**: Active builder who designs and operates production platforms—including [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) (Internal Developer Platform), [VisionVox](https://visionvox.amitbhardwaj.co.uk) (Gemini Live accessibility engine), and Beacon (FastMCP RAG assistant).
+• **First-Principles Systems Engineering**: Active builder who designs and operates production platforms—including an enterprise Salesforce IDP (Internal Developer Platform), [VisionVox](https://visionvox.amitbhardwaj.co.uk) (Gemini Live accessibility engine), and Beacon (FastMCP RAG assistant).
 
 Amit is based in London (British Citizen) and is open to conversations regarding **Head of Platform Engineering**, **Enterprise Architect**, **Director of Engineering**, and **Technology Principal** appointments.
 
@@ -328,15 +328,15 @@ This phase solidified his deep programmatic mastery of multitenant runtimes and 
 
 1. **True Platform Mindset**: He avoids one-off bespoke scripting in favor of reusable platform capabilities. At a Tier-1 automotive software provider, this cut dealership software onboarding lead times by **65%** across 10,000+ rooftops.
 2. **First-Principles Systems Depth**: Because he started as a Linux sysadmin and hardware engineer, he understands memory management, TCP/IP sockets, and database indexing. He can troubleshoot low-level production issues that high-level architects often miss.
-3. **Internal Developer Platform (IDP) Builder**: He conceived and built [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk), an IDP for Salesforce engineering teams featuring automated metadata dependency graphs, visual diffing, and CI/CD automation. He champions developer velocity and golden paths.
+3. **Internal Developer Platform (IDP) Builder**: He conceived and built an enterprise Salesforce IDP, an IDP for Salesforce engineering teams featuring automated metadata dependency graphs, visual diffing, and CI/CD automation. He champions developer velocity and golden paths.
 4. **Governance & Scale**: Over ~8 years at Genpact, he has served on Enterprise Architecture and InfoSec boards governing 100+ initiatives, while mentoring 15+ tech leads and guiding delivery organizations of up to **~80 engineers**.
 
 He speaks comfortably to the board and C-suite while maintaining authentic technical credibility with engineers in the trenches.
 
-Would you like to discuss his leadership style or review his production systems like sfdx-toolkit?`,
+Would you like to discuss his leadership style or review his production systems like an enterprise Salesforce IDP?`,
     followUps: [
       "Tell me about his pre-sales & RFP experience",
-      "Explore the sfdx-toolkit platform",
+      "Explore the an enterprise Salesforce IDP platform",
       "Explain the private banking onboarding turnaround",
       "Tell me about his experience prior to Genpact"
     ]
@@ -432,21 +432,21 @@ Would you like to explore the banking turnaround in more detail or learn about h
     id: 'projects',
     keywords: [
       'project', 'projects', 'side project', 'experiments', 'beacon', 'mcp', 'fastmcp', 'visionvox',
-      'sfdx-toolkit', 'homelab', 'proxmox', 'linux kernel', 'smart email brain'
+      'an enterprise Salesforce IDP', 'homelab', 'proxmox', 'linux kernel', 'smart email brain'
     ],
     title: 'Applied Systems Engineering, AI Agents & Production Platforms',
-    summary: 'Beacon (FastMCP RAG), sfdx-toolkit (IDP), VisionVox (Gemini Live), and bare-metal Proxmox hypervisor cluster.',
+    summary: 'Beacon (FastMCP RAG), an enterprise Salesforce IDP (IDP), VisionVox (Gemini Live), and bare-metal Proxmox hypervisor cluster.',
     content: `Amit actively designs, builds, and runs production systems to stay at the cutting edge:
 
 • **Beacon — Production AI Knowledge Assistant**: Connects large enterprise document libraries (180+ technical specs, PRDs, ADRs) to Claude via the Model Context Protocol (FastMCP + ChromaDB local RAG). Enables engineering teams to query complex project knowledge in natural language with sub-second query latency and zero cloud data egress.
-• **[sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk)**: A production Internal Developer Platform (IDP) built with TypeScript/React for Salesforce engineering teams. It features real-time metadata dependency visualization, side-by-side XML diffing, and embedded Model Context Protocol (MCP) AI agents.
+• **an enterprise Salesforce IDP**: A production Internal Developer Platform (IDP) built with TypeScript/React for Salesforce engineering teams. It features real-time metadata dependency visualization, side-by-side XML diffing, and embedded Model Context Protocol (MCP) AI agents.
 • **[VisionVox](https://visionvox.amitbhardwaj.co.uk)**: A low-latency multimodal voice and vision assistant built on the Gemini Multimodal Live API over WebSockets, providing real-time spatial analysis and OCR.
 • **Bare-Metal Proxmox SRE Stack**: Operates a private Dell Precision server running Proxmox VE 9.2 (Linux 7.0 kernel) with ZRAM memory compression, Intel QuickSync iGPU acceleration, and Prometheus/Grafana/Loki observability.
 
 Would you like to explore any of these platforms in depth?`,
     followUps: [
       "Tell me about Beacon AI Knowledge Assistant",
-      "Explore the sfdx-toolkit platform",
+      "Explore the an enterprise Salesforce IDP platform",
       "Explain the private banking onboarding turnaround"
     ]
   },
@@ -459,7 +459,7 @@ Would you like to explore any of these platforms in depth?`,
       'related to genpact', 'client or personal', 'side project', 'dual threat'
     ],
     title: 'Independent Engineering Platforms vs Genpact Enterprise Mandate',
-    summary: 'Clear distinction between Amit\'s corporate consulting leadership at Genpact (~80 engineers) and his independent open-source platforms (sfdx-toolkit, Beacon, VisionVox, Homelab).',
+    summary: 'Clear distinction between Amit\'s corporate consulting leadership at Genpact (~80 engineers) and his independent open-source platforms (an enterprise Salesforce IDP, Beacon, VisionVox, Homelab).',
     content: `### Two Complementary Profiles: Enterprise Leader & Hands-On Builder
 
 Amit operates as a **dual-threat technical leader**—bridging strategic enterprise governance with first-principles systems engineering:
@@ -475,15 +475,15 @@ During his 8+ years at Genpact as **Principal / Senior Solutions Architect**, Am
 ---
 
 ### 2. Independent Open-Source & Personal Engineering Lab (Built & Operated by Amit)
-**sfdx-toolkit, VisionVox, Beacon, and his bare-metal homelab are Amit\'s independent open-source platforms**, created outside of Genpact consulting engagements:
-• **[sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk)**: Open-source developer productivity suite and AST parsing engine for Salesforce DX metadata synchronization.
+**an enterprise Salesforce IDP, VisionVox, Beacon, and his bare-metal homelab are Amit\'s independent open-source platforms**, created outside of Genpact consulting engagements:
+• **an enterprise Salesforce IDP**: Open-source developer productivity suite and AST parsing engine for Salesforce DX metadata synchronization.
 • **Bare-Metal Proxmox SRE Lab**: 24/7 dedicated hypervisor cluster running Linux 7.0 kernel, Prometheus/Loki observability, and OpenWrt 2.5GbE mesh routing.
 • **Beacon AI & VisionVox**: Model Context Protocol (FastMCP) RAG assistant and Gemini Live multimodal real-time voice/vision accessibility tools.
 
 **Why this matters to employers & clients:**
 Amit is not an "ivory-tower" architect who only produces diagrams. His independent systems prove that he writes production code, understands bare-metal kernel and network mechanics, and operates 24/7 high-availability infrastructure.`,
     followUps: [
-      "Explore the sfdx-toolkit platform",
+      "Explore the an enterprise Salesforce IDP platform",
       "Explain the private banking onboarding turnaround",
       "Why hire Amit as Head of Platform Engineering?"
     ]
@@ -543,7 +543,7 @@ What brings you here today? I can walk you through:
 • His **crisis turnaround** at a major UK private bank (36 → 10 days, fincrime 76% → 1%)
 • His **pre-sales architecture and multi-million-pound RFP defenses**
 • His **11-year foundational journey before Genpact** (from Linux fleets at Directi to fintech underwriting at Chandra Credit)
-• His work in **automotive retail SaaS**, **FMCG with SAP S/4HANA**, or **production cloud platforms** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk), [VisionVox](https://visionvox.amitbhardwaj.co.uk))
+• His work in **automotive retail SaaS**, **FMCG with SAP S/4HANA**, or **production cloud platforms** (an enterprise Salesforce IDP, [VisionVox](https://visionvox.amitbhardwaj.co.uk))
 
 Feel free to ask about any specific project, domain, or technology!`,
       chips: DEFAULT_SUGGESTIONS
@@ -590,7 +590,7 @@ However, if you're interested in how Amit approaches real-world engineering and 
 • How he engineers **decoupled architectures** between Salesforce and SAP S/4HANA via MuleSoft
 • His production **Python pipelines** (such as his automated homelab synchronizer and zero-quota cloud uploaders)
 • His **Local RAG & MCP AI Assistant** (Beacon)
-• His **Internal Developer Platform** ([sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk))
+• His **Internal Developer Platform** (an enterprise Salesforce IDP)
 
 Would you like to explore any of his enterprise case studies or system designs?`,
       chips: DEFAULT_SUGGESTIONS
@@ -716,7 +716,7 @@ Would you like to explore any of his enterprise case studies or system designs?`
   }
 
   // 16. Side Projects & Live Code
-  if (query.includes('project') || query.includes('side project') || query.includes('sfdx-toolkit') || query.includes('visionvox') || query.includes('homelab') || query.includes('proxmox')) {
+  if (query.includes('project') || query.includes('side project') || query.includes('an enterprise Salesforce IDP') || query.includes('visionvox') || query.includes('homelab') || query.includes('proxmox')) {
     const entry = DOSSIER_ENTRIES.find(e => e.id === 'projects')!
     return { text: entry.content, chips: entry.followUps }
   }
@@ -770,7 +770,7 @@ export default function AmitAiChatbot() {
       sender: 'bot',
       text: `👋 **Hi, I'm Amit Bhardwaj's Digital Twin.**
 
-I can walk you through Amit's 18+ years of technical experience—from his leadership in platform engineering and enterprise governance (~80 engineers at Genpact) to his deep 11-year foundation before Genpact and production platforms like [sfdx-toolkit](https://toolkit.amitbhardwaj.co.uk) and [VisionVox](https://visionvox.amitbhardwaj.co.uk).
+I can walk you through Amit's 18+ years of technical experience—from his leadership in platform engineering and enterprise governance (~80 engineers at Genpact) to his deep 11-year foundation before Genpact and production platforms like an enterprise Salesforce IDP and [VisionVox](https://visionvox.amitbhardwaj.co.uk).
 
 What would you like to explore first?`,
       timestamp: 'Just now',

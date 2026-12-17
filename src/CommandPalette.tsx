@@ -10,7 +10,6 @@ import {
   ShieldCheck,
   Sparkles,
   ArrowRight,
-  Terminal,
   Database,
   ExternalLink,
   Layers,
@@ -214,18 +213,6 @@ export default function CommandPalette({ isOpen, onClose }: CommandPaletteProps)
     },
 
     // Tools & Labs
-    {
-      id: 'tool-sfdx',
-      title: 'sfdx-toolkit (Internal Developer Platform)',
-      subtitle: '[Independent Open Source] Full-stack React/TypeScript IDP for Salesforce metadata diffing & AST parsing',
-      category: 'Tools & Labs',
-      icon: Terminal,
-      action: () => {
-        window.open('https://toolkit.amitbhardwaj.co.uk', '_blank', 'noopener,noreferrer')
-        onClose()
-      },
-      keywords: ['cli', 'toolkit', 'ast', 'idp', 'developer experience']
-    },
     {
       id: 'tool-visionvox',
       title: 'VisionVox AI Companion',

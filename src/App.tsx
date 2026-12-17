@@ -1827,15 +1827,6 @@ function App() {
                     </span>
                     <ChevronRight className="w-4 h-4 group-hover/cta:translate-x-0.5 transition-transform duration-200" />
                   </Link>
-                  <a
-                    href="https://tools.amitbhardwaj.co.uk/salesforce/id-converter/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('tool_click', { location: 'blog_card', target: 'salesforce_tools' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    Launch Tools <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
                 </div>
               </div>
             </AnimatedSection>
@@ -1857,15 +1848,6 @@ function App() {
                     </span>
                     <ChevronRight className="w-4 h-4 group-hover/cta:translate-x-0.5 transition-transform duration-200" />
                   </Link>
-                  <a
-                    href="https://tools.amitbhardwaj.co.uk/ai-llm/token-cost-calculator/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => trackEvent('tool_click', { location: 'blog_card', target: 'ai_token_calculator' })}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-primary transition-colors"
-                  >
-                    Try Calculator <ExternalLink className="w-3 h-3" aria-hidden="true" />
-                  </a>
                 </div>
               </div>
             </AnimatedSection>
@@ -2097,15 +2079,6 @@ function App() {
             <Link to={'/privacy'} className="hover:text-primary transition-colors">
               {'Privacy'}
             </Link>
-            <span className="mx-2 text-border">|</span>
-            <a
-              href="https://tools.amitbhardwaj.co.uk/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-primary transition-colors"
-            >
-              Architect Tools
-            </a>
           </p>
         </div>
       </footer>

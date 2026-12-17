@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" width="960" height="360" role="img" aria-label="Enterprise Platform Architecture Delivery Impact">
+  <rect width="960" height="360" rx="16" fill="#0f172a"/>
+  <rect x="1" y="1" width="958" height="358" rx="15" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="40" y="46" fill="#f8fafc" font-family="Inter,system-ui,sans-serif" font-size="20" font-weight="700">Enterprise Platform Architecture &amp; Recognition</text>
+  <text x="40" y="70" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="12">SALESFORCE • MULTI-CLOUD DEVOPS • HIGH-RELIABILITY DELIVERY</text>
+  <line x1="40" y1="88" x2="920" y2="88" stroke="#334155" stroke-width="1"/>
+  <rect x="40" y="115" width="275" height="200" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+  <text x="60" y="155" fill="#38bdf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">GOVERNANCE</text>
+  <text x="60" y="190" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15">Zero-Egress CI/CD</text>
+  <text x="60" y="220" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Deterministic metadata releases</text>
+  <rect x="342" y="115" width="275" height="200" rx="12" fill="#1e293b" stroke="#34d399" stroke-width="2"/>
+  <text x="362" y="155" fill="#34d399" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">RELIABILITY</text>
+  <text x="362" y="190" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15">Autonomous SRE</text>
+  <text x="362" y="220" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Proactive observability &amp; healing</text>
+  <rect x="644" y="115" width="275" height="200" rx="12" fill="#1e293b" stroke="#818cf8" stroke-width="2"/>
+  <text x="664" y="155" fill="#818cf8" font-family="JetBrains Mono,monospace" font-size="12" font-weight="700">SCALE</text>
+  <text x="664" y="190" fill="#f8fafc" font-family="Inter,sans-serif" font-size="15">Multi-Org Platforms</text>
+  <text x="664" y="220" fill="#94a3b8" font-family="Inter,sans-serif" font-size="12">Enterprise Salesforce &amp; Cloud</text>
+</svg>

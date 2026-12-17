@@ -93,7 +93,7 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('../N8nForPMs.tsx'),
     seoMeta: {
       datePublished: '2026-02-24',
-      dateModified: '2026-12-13',
+      dateModified: '2026-12-14',
       keywords: ['n8n', 'n8n tutorial', 'n8n templates', 'n8n AI', 'n8n workflow', 'n8n automation', 'n8n cheat sheet', 'product manager', 'AI workflow automation', 'sprint report automation', 'feedback classification AI', 'no-code automation', 'n8n for product managers', 'workflow templates free'],
       articleType: 'TechArticle',
       articleTags: 'n8n,product manager,automation,AI,workflow,no-code',
@@ -199,7 +199,7 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('../JacoboAgent.tsx'),
     seoMeta: {
       datePublished: '2026-02-25',
-      dateModified: '2026-12-13',
+      dateModified: '2026-12-14',
       keywords: ['multi-agent AI', 'multi agent orchestration', 'AI agent', 'sub-agent architecture', 'tool calling production', 'n8n workflows', 'n8n ai agent', 'ai agent case study', 'customer service AI', 'WhatsApp AI agent', 'ElevenLabs voice agent', 'voice AI', 'HITL', 'human in the loop', 'ia para pymes', 'agente ia whatsapp', 'multi-model orchestration', 'OpenRouter', 'FDE portfolio', 'solutions architect AI', 'AI production manager', 'enterprise AI patterns', 'voice AI platform', 'conversational AI case study', 'agentic workflows'],
       articleType: 'TechArticle',
       articleTags: 'AI agent,multi-agent,n8n,ElevenLabs,HITL,tool calling,WhatsApp,voice AI',
@@ -280,7 +280,7 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('../BusinessOS.tsx'),
     seoMeta: {
       datePublished: '2026-02-25',
-      dateModified: '2026-12-13',
+      dateModified: '2026-12-14',
       keywords: ['Business OS', 'Airtable ERP', 'Airtable as ERP', 'no-code ERP', 'Airtable automation', 'CRM gamification', 'phone repair', 'inventory management', 'custom ERP case study', 'repair shop management', 'programmatic SEO', 'Airtable CRM', 'single source of truth', 'business operating system', 'multi-base architecture'],
       articleType: 'TechArticle',
       articleTags: 'Business OS,Airtable,n8n,ERP,CRM,automation,phone repair',
@@ -375,7 +375,7 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('../ProgrammaticSeo.tsx'),
     seoMeta: {
       datePublished: '2026-02-25',
-      dateModified: '2026-12-13',
+      dateModified: '2026-12-14',
       keywords: ['programmatic SEO', 'Airtable', 'headless CMS', 'Astro', 'DataForSEO', 'crawl budget', 'phone repair', 'static site generation', 'local SEO', 'ERP'],
       articleType: 'TechArticle',
       articleTags: 'programmatic SEO,Airtable,Astro,DataForSEO,crawl budget,phone repair,ERP,local SEO',
@@ -454,7 +454,7 @@ export const articleRegistry: ArticleConfig[] = [
     component: () => import('../SelfHealingChatbot.tsx'),
     seoMeta: {
       datePublished: '2026-03-11',
-      dateModified: '2026-12-13',
+      dateModified: '2026-12-14',
       keywords: ['LLMOps', 'self-healing chatbot', 'agentic RAG', 'jailbreak defense', 'prompt injection', 'LLM evaluation', 'closed loop LLM', 'Langfuse', 'prompt versioning', 'adversarial testing', 'trace-to-eval', 'hybrid search pgvector', 'AI portfolio', 'chatbot evals', 'CI gate LLM', 'voice mode chatbot', 'OpenAI Realtime API', 'speech-to-speech AI', 'agentic observability', 'developer feedback loop', 'AI maintaining AI'],
       articleType: 'TechArticle',
       articleTags: 'LLMOps,self-healing chatbot,agentic RAG,jailbreak defense,Langfuse,evals,closed-loop,prompt injection',
@@ -709,6 +709,110 @@ export const articleRegistry: ArticleConfig[] = [
     },
   },
 ]
+
+interface GeneratedArticleInput extends Omit<Partial<ArticleConfig>, 'component'> {
+  id: string
+  slug?: string
+  title?: string
+  description?: string
+  filePath?: string
+  content?: string
+  body?: string
+}
+
+function buildGeneratedArticleConfig(entry: GeneratedArticleInput): ArticleConfig {
+  const enSlug = entry.slugs?.en ?? entry.slug ?? entry.id
+  const esSlug = entry.slugs?.es ?? enSlug
+  const enTitle = entry.titles?.en ?? entry.title ?? entry.id
+  const esTitle = entry.titles?.es ?? enTitle
+  const fallbackSeo: ArticleSeo = {
+    title: `${enTitle} | Amit Bhardwaj`,
+    description: entry.description ?? `Read ${enTitle} by Amit Bhardwaj.`,
+  }
+
+  return {
+    id: entry.id,
+    slugs: { es: esSlug, en: enSlug },
+    titles: { es: esTitle, en: enTitle },
+    seo: {
+      es: entry.seo?.es ?? fallbackSeo,
+      en: entry.seo?.en ?? fallbackSeo,
+    },
+    sectionLabels: {
+      es: entry.sectionLabels?.es ?? {},
+      en: entry.sectionLabels?.en ?? {},
+    },
+    type: entry.type ?? 'case-study',
+    ogImage: entry.ogImage,
+    heroImage: entry.heroImage,
+    xDefaultSlug: entry.xDefaultSlug ?? esSlug,
+    ragReady: entry.ragReady,
+    i18nFile: entry.i18nFile,
+    seoMeta: entry.seoMeta,
+    component: entry.filePath
+      ? () =>
+          Promise.all([import('react'), import('../GenericMarkdownArticle.tsx')]).then(([React, mod]) => ({
+            default: () => React.createElement(mod.default, { filePath: entry.filePath! }),
+          }))
+      : () =>
+          Promise.all([
+            import('react'),
+            import('react-markdown'),
+            import('./components.tsx'),
+            import('./use-article-seo.ts'),
+          ]).then(([React, markdownMod, componentsMod, seoMod]) => {
+            const GeneratedArticle: ComponentType<{ lang: 'es' | 'en' }> = ({ lang }) => {
+              const title = lang === 'es' ? esTitle : enTitle
+              const seo = lang === 'es' ? entry.seo?.es ?? fallbackSeo : entry.seo?.en ?? fallbackSeo
+              seoMod.useArticleSeo({
+                lang,
+                slug: lang === 'es' ? esSlug : enSlug,
+                altSlug: lang === 'es' ? enSlug : esSlug,
+                title: seo.title,
+                description: seo.description,
+                image: entry.ogImage ?? entry.heroImage,
+                publishedTime: entry.seoMeta?.datePublished ?? '2026-01-01',
+                modifiedTime: entry.seoMeta?.dateModified,
+                articleTags: entry.seoMeta?.articleTags ?? '',
+                xDefaultSlug: entry.xDefaultSlug ?? esSlug,
+                jsonLd: {
+                  '@context': 'https://schema.org',
+                  '@type': entry.seoMeta?.articleType ?? 'TechArticle',
+                  headline: title,
+                  description: seo.description,
+                },
+              })
+              const articleBody = React.createElement(
+                'article',
+                { className: 'prose prose-invert max-w-none' },
+                React.createElement('h1', { className: 'font-display text-3xl md:text-5xl font-bold mb-6' }, title),
+                React.createElement(markdownMod.default, { children: entry.content ?? entry.body ?? '' }),
+              )
+              return React.createElement(componentsMod.ArticleLayout, {
+                lang,
+                children: articleBody,
+              })
+            }
+            return { default: GeneratedArticle }
+          }),
+  }
+}
+
+const generatedModules =
+  typeof window !== 'undefined'
+    ? (import.meta.glob('./generated/*.json', { eager: true }) as Record<
+        string,
+        { default: GeneratedArticleInput }
+      >)
+    : {}
+
+for (const mod of Object.values(generatedModules)) {
+  const entry = mod?.default
+  if (!entry?.id) continue
+  if (!articleRegistry.some((existing) => existing.id === entry.id)) {
+    articleRegistry.push(buildGeneratedArticleConfig(entry))
+  }
+}
 
 // Derived maps for GlobalNav and routing
 export function getAltPaths(): Record<string, string> {

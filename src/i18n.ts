@@ -193,13 +193,11 @@ const data = {
     },
     items: [
       {
-        title: 'sfdx-toolkit (Internal Developer Platform)',
+        title: 'Enterprise Salesforce IDP',
         badge: 'Live · Platform Engineering',
         badgeBuilding: '',
         desc: 'A full-stack TypeScript/React Internal Developer Platform (IDP) for Salesforce metadata dependency visualization, permission set diffing, package manifest generation, and deployment automation with sub-second response times.',
         tech: ['TypeScript', 'React', 'Vite', 'Caddy', 'DevEx Tooling'],
-        caseStudyUrl: 'https://toolkit.amitbhardwaj.co.uk',
-        caseStudyLabel: 'Try Live App',
       },
       {
         title: 'Beacon — Production AI Knowledge Assistant',
@@ -207,8 +205,6 @@ const data = {
         badgeBuilding: '',
         desc: 'Production AI Knowledge Assistant connecting large enterprise document libraries to Claude via Model Context Protocol (FastMCP) and local ChromaDB RAG. Processes 180+ project documents with sub-second query latency and zero data leaving the client environment.',
         tech: ['FastMCP', 'Claude', 'ChromaDB', 'Local RAG', 'Python'],
-        caseStudyUrl: 'https://toolkit.amitbhardwaj.co.uk',
-        caseStudyLabel: 'View AI Architecture',
       },
       {
         title: 'VisionVox AI Companion',
