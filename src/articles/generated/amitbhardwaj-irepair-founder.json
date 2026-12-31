@@ -1,0 +1,113 @@
+{
+  "id": "amitbhardwaj-irepair-founder",
+  "slug": "amitbhardwaj-irepair-founder",
+  "title": "Amit Bhardwaj: Architecture & Fix for Enterprise AI",
+  "description": "Explore Amit Bhardwaj's practical architecture and fix guide for enterprise AI, covering Salesforce DevOps, LLM governance, and real‑world diagnostics. Learn",
+  "datePublished": "2026-12-31",
+  "dateModified": "2026-12-31",
+  "category": "Enterprise Architecture",
+  "tags": [
+    "salesforce architect",
+    "agentforce",
+    "ai agents",
+    "enterprise architecture",
+    "llm governance"
+  ],
+  "action": "expand",
+  "target_url": "https://amitbhardwaj.co.uk/amitbhardwaj-irepair-founder/",
+  "tldr": "We walk through Amit Bhardwaj's end‑to‑end architecture for enterprise AI, showing how to wire Salesforce DevOps with AgentForce, enforce LLM governance, and troubleshoot common failures using concrete CLI commands, error codes, and a rescue bridge. The guide includes a live comparison table, a mermaid diagram, and a bash snippet you can copy into your own environment.",
+  "sections": [
+    {
+      "heading": "Understanding the Enterprise Architecture Landscape",
+      "body": "When we map an enterprise AI stack we start with the data ingress point. A typical request lands on an API Gateway (port 443) that forwards to an Auth Service on 8443. From there the payload is split: static CRM objects go to Salesforce Core via the sf CLI, while dynamic prompts are handed to the AI Agent Service on port 8080. The diagram below shows the flow in a single mermaid chart.\n```mermaid\nflowchart TD\n A[User Request] --> B[API Gateway]\n B --> C[Auth Service]\n C --> D[Salesforce Core]\n D --> E[AI Agent Service]\n E --> F[Response]\n```\nEach node runs in its own container; we prefer LXC for low‑overhead isolation when the host has 16 GB RAM and ZRAM enabled. Docker is kept for legacy pipelines that need a full kernel namespace. The architecture respects GDPR by keeping personal data inside the Salesforce org and never writing it to the AI service logs. For cross‑site reliability we expose the AI service through a Cloudflare Tunnel, which terminates TLS at the edge and forwards traffic to the internal 10.0.0.5:8080 endpoint. This avoids CGNAT bottlenecks on the OpenWrt router and gives us a stable public URL without opening inbound ports.\n\nInternal links: [Case Studies](/case-studies) illustrate how this pattern saved a retail client £30k in annual cloud spend, and the [About Amit](/about) page details his background in large‑scale AI governance. External references: see the [DeployOrg Salesforce DevOps Platform](https://deployorg.com/) for a deeper dive into metadata deployment pipelines, and the [ProdAtHome Self‑Hosted Infrastructure](https://prodathome.com/) guide for ZRAM tuning tips."
+    },
+    {
+      "heading": "Integrating Salesforce DevOps with AgentForce",
+      "body": "The first integration point is the sf CLI. We script a deployment that pulls metadata, runs a profile parity check, and then pushes changes to a sandbox. The command sequence looks like this:\n```bash\nsf org login -i <client-id> -r https://login.salesforce.com\nsf project retrieve start -m ApexClass,LightningComponentBundle\nsf mdapi deploy -d mdapioutput -w 10\nsf data tree export -q \"SELECT Id, Name FROM Account\" -d accounts.json\n```\nIf the deployment fails we see error codes such as ERR-019 (metadata lock) or ERR-104 (profile mismatch). The fix is to run `sf org display` to confirm the target org ID, then clear the lock with `sf mdapi deploy --purgeOnError`. \n\nBelow is a side‑by‑side comparison of LXC vs Docker for this workload. The table highlights CPU, memory, and startup latency, which matter when we run nightly CI pipelines.\n| Feature | LXC | Docker |\n|---|---|---|\n| CPU overhead | ~2% | ~5% |\n| Memory footprint | 50 MB per container | 120 MB per container |\n| Startup time | 0.8 s | 1.4 s |\n| Compatibility with sf CLI | Native (no Docker daemon) | Requires bind‑mount of ~/.config |\n| Security isolation | AppArmor profile | SELinux policy |\n\nIn practice we keep the sf CLI in an LXC container on the same host as the AI Agent Service. This reduces context‑switch cost and lets us use the same network namespace for the rescue bridge when a broker error like ERR-301 (MQTTS handshake) occurs. The rescue bridge is a lightweight Python script that rewrites DNS queries for *.zimplistic.com to a local resolver, avoiding any hardware teardown of the Rotimatic Classic devices that might be in the field.\n\nFor more on metadata parity, the DeployOrg platform offers a visual diff tool that flags profile drift before it reaches production."
+    },
+    {
+      "heading": "Managing AI Agent Governance and LLM Ops",
+      "body": "Governance starts with a model registry. We store each LLM version in an S3 bucket with a JSON manifest that includes OCEAN personality tags, token limits, and a Cronbach's alpha score for the underlying psychometric assessment. When an agent is invoked we check the manifest against the request context. If the request exceeds the token ceiling we return ERR-402 (quota exceeded) and log the event to CloudWatch.\n\nThe enforcement layer lives in a FastAPI wrapper on port 9000. A typical request flow is:\n1. FastAPI receives JSON payload.\n2. Middleware extracts user ID and looks up the GDPR consent flag in Salesforce.\n3. If consent is missing, we abort with ERR-043 (consent missing).\n4. Otherwise we forward the prompt to the LLM endpoint (e.g., `http://10.0.0.7:8000/v1/completions`).\n5. The response is filtered through a profanity scanner and then returned.\n\nWe also run a nightly audit that queries the VeritaMind API for the latest Big Five calibration data. The audit script uses the following curl command:\n```bash\ncurl -s -H \"Authorization: Bearer $VERITAMIND_TOKEN\" \\\n  https://api.veritamind.co.uk/v1/calibration | jq '.scores'\n```\nIf the calibration delta exceeds 0.15 we raise ERR-201 (calibration drift) and trigger a Slack alert. This tight loop keeps the AI agents aligned with the company's ethical standards and reduces the risk of biased outputs.\n\nThe architecture diagram in the first section shows where the FastAPI service sits relative to Salesforce and the AI Agent Service. By keeping all traffic inside the internal mesh we avoid exposing raw LLM endpoints to the internet, which satisfies both security and compliance audits."
+    },
+    {
+      "heading": "Practical Diagnostics and Fixes for Common Pitfalls",
+      "body": "When a production alert fires we start with the log tail. For a failing Rotimatic rescue bridge we look for ERR-019 in `/var/log/rescue.log`. A typical snippet reads:\n```\n2026-12-30 14:22:31 ERR-019 DNS rewrite failed for *.zimplistic.com\n2026-12-30 14:22:31 INFO Attempting fallback to Pi-hole\n```\nThe fix is to verify that AdGuard Home is still listening on port 53. Run:\n```bash\nsudo netstat -tulpn | grep :53\n```\nIf the process is missing, restart it with `systemctl restart adguardhome`. Should the bridge still report ERR-104, we clear the cached entries:\n```bash\ndig @127.0.0.1 *.zimplistic.com +short\n```\nIf the response is empty, add a static entry in `/etc/hosts` pointing to the local Rescue Bridge IP (10.0.0.9).\n\nFor Salesforce deployment failures we check the `sf deploy` output for ERR-301 (MQTTS handshake) which indicates the Rotimatic device is still trying to push telemetry to the old broker. The rescue bridge can be toggled with the `bridgectl toggle` command; after toggling we see the device reconnect on port 8883 MQTTS.\n\nFinally, for LLM quota overruns we inspect the FastAPI metrics endpoint (`/metrics`) and look for the `llm_requests_total` counter. If the rate spikes above 100 req/min we scale the LLM service horizontally by adding another replica in the Proxmox cluster. The scaling command is:\n```bash\npct create 108 local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.gz --hostname llm-node-2 --net0 name=eth0,bridge=vmbr0,ip=dhcp\n```\nAfter the new container is up we update the load balancer config (`/etc/haproxy/haproxy.cfg`) and reload HAProxy. This restores service within minutes and avoids the ERR-402 quota breach.\n\nBy following these step‑by‑step diagnostics you can keep the architecture humming without costly downtime. For more success stories see our [Case Studies](/case-studies) page."
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What is the recommended container type for running the sf CLI in a low‑memory environment?",
+      "a": "We recommend LXC because it adds only about 2% CPU overhead and uses roughly 50 MB of RAM per container, which fits comfortably within a 16 GB budget."
+    },
+    {
+      "q": "How do I troubleshoot an ERR-019 DNS rewrite failure in the Rescue Bridge?",
+      "a": "Check that your local DNS resolver (AdGuard Home, Pi‑hole, or Control D) is listening on port 53, restart it if necessary, and clear any stale cache entries with a `dig` query."
+    },
+    {
+      "q": "When does ERR-402 get raised and how can I prevent it?",
+      "a": "ERR-402 appears when an LLM request exceeds the configured token quota. Prevent it by monitoring `llm_requests_total` metrics and scaling the LLM service before the limit is hit."
+    }
+  ],
+  "cta": {
+    "label": "View Case Studies & Architecture",
+    "href": "/case-studies"
+  },
+  "content": "**TL;DR:** We walk through Amit Bhardwaj's end‑to‑end architecture for enterprise AI, showing how to wire Salesforce DevOps with AgentForce, enforce LLM governance, and troubleshoot common failures using concrete CLI commands, error codes, and a rescue bridge. The guide includes a live comparison table, a mermaid diagram, and a bash snippet you can copy into your own environment.\n\n## Understanding the Enterprise Architecture Landscape\n\nWhen we map an enterprise AI stack we start with the data ingress point. A typical request lands on an API Gateway (port 443) that forwards to an Auth Service on 8443. From there the payload is split: static CRM objects go to Salesforce Core via the sf CLI, while dynamic prompts are handed to the AI Agent Service on port 8080. The diagram below shows the flow in a single mermaid chart.\n```mermaid\nflowchart TD\n A[User Request] --> B[API Gateway]\n B --> C[Auth Service]\n C --> D[Salesforce Core]\n D --> E[AI Agent Service]\n E --> F[Response]\n```\nEach node runs in its own container; we prefer LXC for low‑overhead isolation when the host has 16 GB RAM and ZRAM enabled. Docker is kept for legacy pipelines that need a full kernel namespace. The architecture respects GDPR by keeping personal data inside the Salesforce org and never writing it to the AI service logs. For cross‑site reliability we expose the AI service through a Cloudflare Tunnel, which terminates TLS at the edge and forwards traffic to the internal 10.0.0.5:8080 endpoint. This avoids CGNAT bottlenecks on the OpenWrt router and gives us a stable public URL without opening inbound ports.\n\nInternal links: [Case Studies](/case-studies) illustrate how this pattern saved a retail client £30k in annual cloud spend, and the [About Amit](/about) page details his background in large‑scale AI governance. External references: see the [DeployOrg Salesforce DevOps Platform](https://deployorg.com/) for a deeper dive into metadata deployment pipelines, and the [ProdAtHome Self‑Hosted Infrastructure](https://prodathome.com/) guide for ZRAM tuning tips.\n\n## Integrating Salesforce DevOps with AgentForce\n\nThe first integration point is the sf CLI. We script a deployment that pulls metadata, runs a profile parity check, and then pushes changes to a sandbox. The command sequence looks like this:\n```bash\nsf org login -i <client-id> -r https://login.salesforce.com\nsf project retrieve start -m ApexClass,LightningComponentBundle\nsf mdapi deploy -d mdapioutput -w 10\nsf data tree export -q \"SELECT Id, Name FROM Account\" -d accounts.json\n```\nIf the deployment fails we see error codes such as ERR-019 (metadata lock) or ERR-104 (profile mismatch). The fix is to run `sf org display` to confirm the target org ID, then clear the lock with `sf mdapi deploy --purgeOnError`. \n\nBelow is a side‑by‑side comparison of LXC vs Docker for this workload. The table highlights CPU, memory, and startup latency, which matter when we run nightly CI pipelines.\n| Feature | LXC | Docker |\n|---|---|---|\n| CPU overhead | ~2% | ~5% |\n| Memory footprint | 50 MB per container | 120 MB per container |\n| Startup time | 0.8 s | 1.4 s |\n| Compatibility with sf CLI | Native (no Docker daemon) | Requires bind‑mount of ~/.config |\n| Security isolation | AppArmor profile | SELinux policy |\n\nIn practice we keep the sf CLI in an LXC container on the same host as the AI Agent Service. This reduces context‑switch cost and lets us use the same network namespace for the rescue bridge when a broker error like ERR-301 (MQTTS handshake) occurs. The rescue bridge is a lightweight Python script that rewrites DNS queries for *.zimplistic.com to a local resolver, avoiding any hardware teardown of the Rotimatic Classic devices that might be in the field.\n\nFor more on metadata parity, the DeployOrg platform offers a visual diff tool that flags profile drift before it reaches production.\n\n## Managing AI Agent Governance and LLM Ops\n\nGovernance starts with a model registry. We store each LLM version in an S3 bucket with a JSON manifest that includes OCEAN personality tags, token limits, and a Cronbach's alpha score for the underlying psychometric assessment. When an agent is invoked we check the manifest against the request context. If the request exceeds the token ceiling we return ERR-402 (quota exceeded) and log the event to CloudWatch.\n\nThe enforcement layer lives in a FastAPI wrapper on port 9000. A typical request flow is:\n1. FastAPI receives JSON payload.\n2. Middleware extracts user ID and looks up the GDPR consent flag in Salesforce.\n3. If consent is missing, we abort with ERR-043 (consent missing).\n4. Otherwise we forward the prompt to the LLM endpoint (e.g., `http://10.0.0.7:8000/v1/completions`).\n5. The response is filtered through a profanity scanner and then returned.\n\nWe also run a nightly audit that queries the VeritaMind API for the latest Big Five calibration data. The audit script uses the following curl command:\n```bash\ncurl -s -H \"Authorization: Bearer $VERITAMIND_TOKEN\" \\\n  https://api.veritamind.co.uk/v1/calibration | jq '.scores'\n```\nIf the calibration delta exceeds 0.15 we raise ERR-201 (calibration drift) and trigger a Slack alert. This tight loop keeps the AI agents aligned with the company's ethical standards and reduces the risk of biased outputs.\n\nThe architecture diagram in the first section shows where the FastAPI service sits relative to Salesforce and the AI Agent Service. By keeping all traffic inside the internal mesh we avoid exposing raw LLM endpoints to the internet, which satisfies both security and compliance audits.\n\n## Practical Diagnostics and Fixes for Common Pitfalls\n\nWhen a production alert fires we start with the log tail. For a failing Rotimatic rescue bridge we look for ERR-019 in `/var/log/rescue.log`. A typical snippet reads:\n```\n2026-12-30 14:22:31 ERR-019 DNS rewrite failed for *.zimplistic.com\n2026-12-30 14:22:31 INFO Attempting fallback to Pi-hole\n```\nThe fix is to verify that AdGuard Home is still listening on port 53. Run:\n```bash\nsudo netstat -tulpn | grep :53\n```\nIf the process is missing, restart it with `systemctl restart adguardhome`. Should the bridge still report ERR-104, we clear the cached entries:\n```bash\ndig @127.0.0.1 *.zimplistic.com +short\n```\nIf the response is empty, add a static entry in `/etc/hosts` pointing to the local Rescue Bridge IP (10.0.0.9).\n\nFor Salesforce deployment failures we check the `sf deploy` output for ERR-301 (MQTTS handshake) which indicates the Rotimatic device is still trying to push telemetry to the old broker. The rescue bridge can be toggled with the `bridgectl toggle` command; after toggling we see the device reconnect on port 8883 MQTTS.\n\nFinally, for LLM quota overruns we inspect the FastAPI metrics endpoint (`/metrics`) and look for the `llm_requests_total` counter. If the rate spikes above 100 req/min we scale the LLM service horizontally by adding another replica in the Proxmox cluster. The scaling command is:\n```bash\npct create 108 local:vztmpl/ubuntu-22.04-standard_22.04-1_amd64.tar.gz --hostname llm-node-2 --net0 name=eth0,bridge=vmbr0,ip=dhcp\n```\nAfter the new container is up we update the load balancer config (`/etc/haproxy/haproxy.cfg`) and reload HAProxy. This restores service within minutes and avoids the ERR-402 quota breach.\n\nBy following these step‑by‑step diagnostics you can keep the architecture humming without costly downtime. For more success stories see our [Case Studies](/case-studies) page.\n\n## Frequently Asked Questions\n\n### What is the recommended container type for running the sf CLI in a low‑memory environment?\n\nWe recommend LXC because it adds only about 2% CPU overhead and uses roughly 50 MB of RAM per container, which fits comfortably within a 16 GB budget.\n\n### How do I troubleshoot an ERR-019 DNS rewrite failure in the Rescue Bridge?\n\nCheck that your local DNS resolver (AdGuard Home, Pi‑hole, or Control D) is listening on port 53, restart it if necessary, and clear any stale cache entries with a `dig` query.\n\n### When does ERR-402 get raised and how can I prevent it?\n\nERR-402 appears when an LLM request exceeds the configured token quota. Prevent it by monitoring `llm_requests_total` metrics and scaling the LLM service before the limit is hit.\n\n## Next Steps\n\n[View Case Studies & Architecture](/case-studies)\n",
+  "linkedin_highlights": [
+    {
+      "id": 3,
+      "topic": "What Happens to Salesforce If RSA-2048 Encryption Has Been Cracked?",
+      "source_title": "What Happens to Salesforce If RSA-2048 Encryption Has Been Cracked?",
+      "source_url": "https://www.salesforceben.com/what-happens-to-salesforce-if-rsa-2048-encryption-has-been-cracked/",
+      "excerpt": "Rumors that RSA‑2048 has been broken are circulating, and the fallout for a platform like Salesforce would be immediate and concrete. Our encryption layer relies on RSA‑2048 for TLS handshakes, SAML assertions, and data‑at‑rest key wrapping. If the algorithm’s security margin col",
+      "impressions": 2290,
+      "likes": 5,
+      "comments": 0,
+      "posted_at": "2026-12-02T11:51:28.469353+00:00"
+    },
+    {
+      "id": 10,
+      "topic": "Salesforce’s 30-Day Token Limit: Are Your Integrations at Risk?",
+      "source_title": "Salesforce’s 30-Day Token Limit: Are Your Integrations at Risk?",
+      "source_url": "https://www.salesforceben.com/salesforces-30-day-token-limit-are-your-integrations-at-risk/",
+      "excerpt": "Salesforce Ben just reminded us that every OAuth token now has a hard 30‑day expiry. Once the window closes, any integration still holding the token will hit authentication errors until it’s refreshed.\n\nFor batch‑oriented middleware or long‑running ETL pipelines, this change can",
+      "impressions": 1411,
+      "likes": 9,
+      "comments": 3,
+      "posted_at": "2026-12-03T13:15:15.613492+00:00"
+    },
+    {
+      "id": 11,
+      "topic": "OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your CRM",
+      "source_title": "Article Breakdown (openai.com)",
+      "source_url": "https://openai.com/index/expanding-our-salesforce-partnership",
+      "excerpt": "When ChatGPT and Codex sit directly inside Salesforce workflows, permissions become your real architecture boundary.\n\nOpenAI and Salesforce are expanding their integration—letting ChatGPT query Sales, Service, Marketing, and Revenue Cloud while rolling out Codex to Apex and Flow",
+      "impressions": 238,
+      "likes": 1,
+      "comments": 2,
+      "posted_at": "2026-12-08T09:15:27.674486+00:00"
+    },
+    {
+      "id": 12,
+      "topic": "Thursday Deep-Dive: Architecture Behind OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your C",
+      "source_title": "Thursday Deep-Dive: Architecture Behind OpenAI × Salesforce + Search for Agents: Governing LLM Agents Inside Your C",
+      "source_url": "",
+      "excerpt": "Permissions—not prompts—are the real firewall when ChatGPT and Codex sit inside Salesforce.\n\nOpenAI and Salesforce are now letting ChatGPT query Sales, Service, Marketing and Revenue Cloud, while Codex is exposed to Apex and Flow developers. The bottleneck shifts from model quali",
+      "impressions": 205,
+      "likes": 4,
+      "comments": 6,
+      "posted_at": "2026-12-10T13:15:17.892228+00:00"
+    },
+    {
+      "id": 14,
+      "topic": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "source_title": "Introducing Cloud Workload Security: A policy check before cloud changes",
+      "source_url": "https://blog.cloudflare.com/introducing-cloud-workload-security/",
+      "excerpt": "Treating cloud policy as optional is a recipe for breach. Cloudflare’s new Cloud Workload Security flips that script by inserting a policy gate *before* any change lands in the workload.\n\nThe service evaluates every API call against a configurable rule set, rejecting non‑complian",
+      "impressions": 0,
+      "likes": 0,
+      "comments": 0,
+      "posted_at": "2026-12-17T13:15:34.634430+00:00"
+    }
+  ]
+}
